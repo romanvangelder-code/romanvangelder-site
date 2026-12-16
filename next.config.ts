@@ -9,6 +9,10 @@ const fromShopify = (shopifyRedirects as { source: string; destination: string }
 const config: NextConfig = {
   trailingSlash: false,
   images: { qualities: [75, 85], formats: ['image/avif', 'image/webp'], minimumCacheTTL: 2678400 },
+  // Testadressen op *.vercel.app niet laten indexeren door Google (alleen www.romanvangelder.com).
+  async headers() {
+    return [{ source: '/:path*', has: [{ type: 'host', value: '(?<h>.*)\\.vercel\\.app' }], headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];
+  },
   async redirects() {
     return [
       ...fromShopify,

@@ -32,7 +32,7 @@ export default function Home() {
         <Carousel label="Featured paintings" perView={4}>
           {featured.map((a, i) => <ArtworkCard key={a.handle} a={a} priority={i < 4} sizes="(max-width: 640px) 62vw, (max-width: 900px) 44vw, 25vw" />)}
         </Carousel>
-        <p className="center" style={{ marginTop: 32 }}><Link className="btn btn-outline" href="/collections/all">View all paintings</Link></p>
+        <p className="center" style={{ marginTop: 32 }}><Link className="btn" href="/collections/all">View all paintings</Link></p>
       </section>
 
       <section className="band split">

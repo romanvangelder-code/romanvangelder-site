@@ -2,11 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { getPages, getPage, getCollections, artworksIn, getFaq, excerpt } from '@/lib/content';
+import { getPages, getPage, getCollections, artworksIn, getFaq, excerpt, getArtworks } from '@/lib/content';
 import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 import JsonLd from '@/components/JsonLd';
 import { faqLd, breadcrumbLd, personLd } from '@/lib/schema';
+import Reviews from '@/components/Reviews';
+import CollectionsSlider from '@/components/CollectionsSlider';
+import ArtworkSlider from '@/components/ArtworkSlider';
+import NewsSlider from '@/components/NewsSlider';
 import { site } from '@/lib/site';
 
 type Props = { params: Promise<{ handle: string }> };
@@ -54,16 +58,8 @@ export default async function Page({ params }: Props) {
       <>
         <JsonLd data={crumbs} />
         <PageHero title="Shop by collection" subtitle="An overview of my collections and different kinds of topics that I paint." />
-        <div className="wrap section">
-          <div className="grid grid-3">
-            {getCollections().map((c) => (
-              <Link key={c.handle} href={`/collections/${c.handle}`} className="card center-text">
-                <div className="cover">{c.image && <Image src={c.image} alt={c.title} fill sizes="(max-width: 720px) 50vw, 33vw" />}</div>
-                <h3 className="center">{c.title} <span className="muted">({artworksIn(c.handle).length})</span></h3>
-              </Link>
-            ))}
-          </div>
-        </div>
+        <CollectionsSlider title="Explore My Art Collections" />
+        <Reviews />
       </>
     );
   }
@@ -83,6 +79,7 @@ export default async function Page({ params }: Props) {
           ))}
           <p style={{ marginTop: 32 }}>Another question? <Link href="/pages/contact">Send me a message</Link>.</p>
         </div>
+        <Reviews />
       </>
     );
   }
@@ -108,6 +105,16 @@ export default async function Page({ params }: Props) {
           </div>
         )}
       </div>
+      {isCommission && <Reviews title="What collectors say" />}
+      {handle === 'custom-pet-portraits-from-photos' && <ArtworkSlider title="Pet portraits I painted" items={artworksIn('animal-pet-portrait-paintings')} link={{ href: '/collections/animal-pet-portrait-paintings', label: 'View collection' }} />}
+      {handle === 'custom-oil-and-portrait-paintings-for-sale' && <ArtworkSlider title="Examples of my work" items={getArtworks().filter((a) => a.featured)} link={{ href: '/collections/all', label: 'View all' }} />}
+      {(handle === 'about-me' || handle === 'about-me-details') && (
+        <>
+          <ArtworkSlider title="Available paintings" items={getArtworks().filter((a) => a.status === 'available').slice(0, 12)} link={{ href: '/collections/all', label: 'View all' }} />
+          <NewsSlider />
+        </>
+      )}
+      {handle === 'contact' && <Reviews />}
     </>
   );
 }

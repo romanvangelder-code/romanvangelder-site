@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getArtworks, getCollection, getCollections, artworksIn, getPage, excerpt } from '@/lib/content';
 import CollectionGrid from '@/components/CollectionGrid';
+import CollectionsSlider from '@/components/CollectionsSlider';
+import Reviews from '@/components/Reviews';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbLd, collectionLd } from '@/lib/schema';
 import { marked } from 'marked';
@@ -70,6 +72,8 @@ export default async function CollectionPage({ params }: Props) {
           {story && <div dangerouslySetInnerHTML={{ __html: story.html }} />}
         </div>
       )}
+      <CollectionsSlider title={handle === 'all' ? 'Shop by collection' : 'Explore my other collections'} exclude={handle} />
+      <Reviews />
     </>
   );
 }

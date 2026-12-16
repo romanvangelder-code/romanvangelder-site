@@ -1,17 +1,16 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { getArtworks, getArtwork, getCollections, getNews, artworksIn, excerpt } from '@/lib/content';
+import { getArtworks } from '@/lib/content';
 import ArtworkCard from '@/components/ArtworkCard';
 import Carousel from '@/components/Carousel';
-import reviews from '@/content/reviews.json';
+import Reviews from '@/components/Reviews';
+import NewsSlider from '@/components/NewsSlider';
+import CollectionsSlider from '@/components/CollectionsSlider';
 
 export default function Home() {
   const featured = getArtworks()
     .filter((a) => a.featured)
     .sort((a, b) => (a.status === b.status ? (b.added || '').localeCompare(a.added || '') : a.status === 'available' ? -1 : 1));
-  const collections = getCollections();
-  const news = getNews().slice(0, 6);
-  const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   return (
     <>
       <section className="hero">
@@ -52,17 +51,7 @@ export default function Home() {
         </Link>
       </section>
 
-      <section className="wrap section">
-        <h2 className="center">Explore My Art Collections</h2>
-        <Carousel label="Collections" perView={3}>
-          {collections.map((c) => (
-            <Link key={c.handle} href={`/collections/${c.handle}`} className="card center-text">
-              <div className="cover">{c.image && <Image src={c.image} alt={c.title} fill sizes="(max-width: 640px) 62vw, 33vw" />}</div>
-              <h3>{c.title} <span className="muted">({artworksIn(c.handle).length})</span></h3>
-            </Link>
-          ))}
-        </Carousel>
-      </section>
+      <CollectionsSlider />
 
       <section className="band photo-band section center">
         <img className="bg" src="/images/site/page-hero.jpg" alt="" />
@@ -98,43 +87,8 @@ export default function Home() {
         <Link className="btn" href="/pages/custom-oil-and-portrait-paintings-for-sale">Commission a custom painting risk-free</Link>
       </section>
 
-      <section className="wrap section">
-        <div className="reviews-summary">
-          <h2>Let our customers speak for us</h2>
-          <div className="stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <div className="muted">from {reviews.length} reviews</div>
-        </div>
-        <Carousel label="Customer reviews" perView={3}>
-          {reviews.map((r) => {
-            const a = getArtwork(r.product);
-            return (
-              <figure key={r.author} className="review" style={{ margin: 0 }}>
-                <div className="stars" aria-label={`${r.rating} stars`}>{'★'.repeat(r.rating)}</div>
-                <blockquote style={{ margin: 0 }}><p>{r.body}</p></blockquote>
-                <figcaption className="who">{r.author}{a ? <> about <Link href={`/products/${a.handle}`}>{a.title}</Link></> : null}</figcaption>
-                {a?.images[0] && <Link href={`/products/${a.handle}`}><Image src={a.images[0].src} alt={a.images[0].alt} width={128} height={128} /></Link>}
-              </figure>
-            );
-          })}
-        </Carousel>
-      </section>
-
-      <section className="wrap section" style={{ paddingTop: 0 }}>
-        <div className="section-head">
-          <h2>Art News</h2>
-          <Link href="/blogs/news">View all</Link>
-        </div>
-        <Carousel label="Art news" perView={3}>
-          {news.map((n) => (
-            <Link key={n.handle} href={`/blogs/news/${n.handle}`} className="card post">
-              <div className="cover" style={{ aspectRatio: '4/3' }}>{n.data.image && <Image src={n.data.image} alt={n.data.imageAlt || n.title} fill sizes="(max-width: 640px) 62vw, 33vw" />}</div>
-              <h3>{n.title}</h3>
-              <div className="meta">{fmt(n.data.date)} · Roman van Gelder</div>
-              <p>{excerpt(n.data.summary || n.text, 150)}</p>
-            </Link>
-          ))}
-        </Carousel>
-      </section>
+      <Reviews />
+      <NewsSlider />
     </>
   );
 }

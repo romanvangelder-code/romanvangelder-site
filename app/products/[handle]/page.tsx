@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import { getArtworks, getArtwork, getCollection, excerpt } from '@/lib/content';
 import { formatPrice, site } from '@/lib/site';
 import Gallery from '@/components/Gallery';
-import ArtworkCard from '@/components/ArtworkCard';
+import ArtworkSlider from '@/components/ArtworkSlider';
+import Reviews from '@/components/Reviews';
 import { AddToCart } from '@/components/Cart';
 import JsonLd from '@/components/JsonLd';
 import { artworkLd, breadcrumbLd } from '@/lib/schema';
@@ -35,13 +36,14 @@ export default async function ProductPage({ params }: Props) {
   const related = getArtworks()
     .filter((x) => x.handle !== a.handle && x.collections.some((c) => a.collections.includes(c)))
     .sort((x, y) => (x.status === 'available' ? -1 : 1) - (y.status === 'available' ? -1 : 1))
-    .slice(0, 4);
+    .slice(0, 12);
   const crumbs = [{ name: 'Home', url: '/' }, ...(col ? [{ name: col.title, url: `/collections/${col.handle}` }] : [{ name: 'Art for sale', url: '/collections/all' }]), { name: a.title, url: `/products/${a.handle}` }];
   const facts: [string, string][] = [
     ['Size', a.size], ['Medium', a.medium], ['Surface', a.surface], ['Frame', a.frame], ['Year', a.year], ['Artist', site.artist], ['Authenticity', 'Original, signed by the artist'],
   ].filter(([, v]) => v) as [string, string][];
   const icon = (d: string) => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={d} /></svg>;
   return (
+    <>
     <div className="wrap">
       <JsonLd data={[...artworkLd(a), breadcrumbLd(crumbs)]} />
       <nav className="breadcrumb" aria-label="Breadcrumb">
@@ -71,12 +73,9 @@ export default async function ProductPage({ params }: Props) {
           </ul>
         </div>
       </div>
-      {related.length > 0 && (
-        <section className="section">
-          <h2 style={{ fontSize: 'clamp(1.6rem,2.4vw,2rem)' }}>You may also like</h2>
-          <div className="grid grid-4">{related.map((r) => <ArtworkCard key={r.handle} a={r} sizes="(max-width: 640px) 50vw, 25vw" />)}</div>
-        </section>
-      )}
     </div>
+      <ArtworkSlider title="You may also like" items={related} link={col ? { href: `/collections/${col.handle}`, label: `More ${col.title.toLowerCase()}` } : undefined} />
+      <Reviews />
+    </>
   );
 }

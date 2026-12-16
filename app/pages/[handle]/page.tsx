@@ -57,8 +57,8 @@ export default async function Page({ params }: Props) {
         <div className="wrap section">
           <div className="grid grid-3">
             {getCollections().map((c) => (
-              <Link key={c.handle} href={`/collections/${c.handle}`} className="card">
-                <div className="media">{c.image && <Image src={c.image} alt={c.title} fill sizes="(max-width: 720px) 50vw, 33vw" />}</div>
+              <Link key={c.handle} href={`/collections/${c.handle}`} className="card center-text">
+                <div className="cover">{c.image && <Image src={c.image} alt={c.title} fill sizes="(max-width: 720px) 50vw, 33vw" />}</div>
                 <h3 className="center">{c.title} <span className="muted">({artworksIn(c.handle).length})</span></h3>
               </Link>
             ))}

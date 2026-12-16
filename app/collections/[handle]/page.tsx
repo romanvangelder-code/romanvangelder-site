@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getArtworks, getCollection, getCollections, artworksIn, getPage, excerpt } from '@/lib/content';
-import ArtworkCard from '@/components/ArtworkCard';
+import CollectionGrid from '@/components/CollectionGrid';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbLd, collectionLd } from '@/lib/schema';
 import { marked } from 'marked';
@@ -51,20 +51,25 @@ export default async function CollectionPage({ params }: Props) {
   if (!d) notFound();
   const story = storyPage[handle] ? getPage(storyPage[handle]) : undefined;
   const [intro, ...rest] = d.c.description.split('\n\n');
+  const items = d.items.map(({ handle, title, price, status, images, added, featured }) => ({ handle, title, price, status, images: images.slice(0, 1), added, featured }));
   return (
-    <div className="wrap">
+    <>
       <JsonLd data={[collectionLd(d.c, d.items, d.c.seoDescription || undefined), breadcrumbLd([{ name: 'Home', url: '/' }, { name: d.c.title, url: `/collections/${handle}` }])]} />
-      <div className="section" style={{ paddingBottom: 24 }}>
-        <h1>{d.c.title}</h1>
-        <div className="prose narrow" style={{ margin: 0, padding: 0 }} dangerouslySetInnerHTML={{ __html: marked.parse(intro || '') as string }} />
+      <section className="page-band">
+        <div className="wrap">
+          <h1>{d.c.title}</h1>
+          {intro && <div dangerouslySetInnerHTML={{ __html: marked.parse(intro) as string }} />}
+        </div>
+      </section>
+      <div className="wrap">
+        <CollectionGrid items={items} />
       </div>
-      <div className="grid">{d.items.map((a, i) => <ArtworkCard key={a.handle} a={a} priority={i < 4} />)}</div>
       {(rest.length > 0 || story) && (
         <div className="section prose narrow">
           {rest.length > 0 && <div dangerouslySetInnerHTML={{ __html: marked.parse(rest.join('\n\n')) as string }} />}
           {story && <div dangerouslySetInnerHTML={{ __html: story.html }} />}
         </div>
       )}
-    </div>
+    </>
   );
 }

@@ -20,7 +20,7 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
         <label>Search paintings<input name="q" defaultValue={q} placeholder="e.g. peony, seascape, dog, abstract" /></label>
       </form>
       {terms.length > 0 && <p className="muted">{results.length} result{results.length === 1 ? '' : 's'} for “{q}”</p>}
-      <div className="grid">{results.map((a) => <ArtworkCard key={a.handle} a={a} />)}</div>
+      <div className="grid grid-large">{results.map((a) => <ArtworkCard key={a.handle} a={a} />)}</div>
     </div>
   );
 }

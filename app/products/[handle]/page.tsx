@@ -40,6 +40,7 @@ export default async function ProductPage({ params }: Props) {
   const facts: [string, string][] = [
     ['Size', a.size], ['Medium', a.medium], ['Surface', a.surface], ['Frame', a.frame], ['Year', a.year], ['Artist', site.artist], ['Authenticity', 'Original, signed by the artist'],
   ].filter(([, v]) => v) as [string, string][];
+  const icon = (d: string) => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={d} /></svg>;
   return (
     <div className="wrap">
       <JsonLd data={[...artworkLd(a), breadcrumbLd(crumbs)]} />
@@ -49,28 +50,31 @@ export default async function ProductPage({ params }: Props) {
         ))}
       </nav>
       <div className="product">
-        <Gallery images={a.images} />
+        <div><Gallery images={a.images} /></div>
         <div className="product-info">
-          <h1 style={{ fontSize: 'clamp(2rem,4vw,3rem)' }}>{a.title}</h1>
-          <p className="price">{a.status === 'sold' ? <>Sold <span className="muted" style={{ fontSize: 15 }}>(was {formatPrice(a.price)})</span></> : formatPrice(a.price)}</p>
+          <h1>{a.title}</h1>
+          <p className="price">{a.status === 'sold' ? <>Sold <span className="muted" style={{ fontSize: 14 }}>· was {formatPrice(a.price)}</span></> : formatPrice(a.price)}</p>
           <AddToCart sold={a.status === 'sold'} item={{ handle: a.handle, title: a.title, price: a.price, image: a.images[0]?.src || '', size: a.size }} />
           {a.status === 'sold' && (
-            <p style={{ marginTop: 12 }}>
+            <p style={{ marginTop: 14 }}>
               This painting has found a home. Would you like something similar? <Link href="/pages/custom-oil-and-portrait-paintings-for-sale">Commission a painting</Link>.
             </p>
           )}
+          <div className="prose" style={{ marginTop: 24 }} dangerouslySetInnerHTML={{ __html: a.html }} />
           <ul className="facts">{facts.map(([k, v]) => <li key={k}><span>{k}</span><span>{v}</span></li>)}</ul>
-          <div className="prose" dangerouslySetInnerHTML={{ __html: a.html }} />
-          <p className="trust">
-            Shipping: Netherlands €5.45 · EU €18 · free pickup in Oud-Beijerland. 14-day return policy. 2% of every sale goes to Alzheimer Nederland.
-            Questions? <Link href={`/pages/contact`}>Contact me</Link>.
-          </p>
+          <ul className="trust">
+            <li>{icon('M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1')}<span>Insured shipping: Netherlands €5.45, EU €18. Free pickup in Oud-Beijerland.</span></li>
+            <li>{icon('M4 12a8 8 0 1 0 3-6.2M4 4v4h4')}<span>14-day right of withdrawal. <Link href="/policies/refund-policy">Returns</Link></span></li>
+            <li>{icon('M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z')}<span>Signed original with certificate of authenticity.</span></li>
+            <li>{icon('M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z')}<span>2% of every sale goes to Alzheimer Nederland.</span></li>
+            <li>{icon('M4 6h16v12H4zM4 7l8 6 8-6')}<span>Questions? <Link href="/pages/contact">Contact me</Link></span></li>
+          </ul>
         </div>
       </div>
       {related.length > 0 && (
         <section className="section">
-          <h3>You may also like</h3>
-          <div className="grid">{related.map((r) => <ArtworkCard key={r.handle} a={r} />)}</div>
+          <h2 style={{ fontSize: 'clamp(1.6rem,2.4vw,2rem)' }}>You may also like</h2>
+          <div className="grid grid-4">{related.map((r) => <ArtworkCard key={r.handle} a={r} sizes="(max-width: 640px) 50vw, 25vw" />)}</div>
         </section>
       )}
     </div>

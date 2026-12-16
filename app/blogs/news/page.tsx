@@ -18,8 +18,8 @@ export default function News() {
       <div className="wrap section">
         <div className="grid grid-3">
           {news.map((n) => (
-            <Link key={n.handle} href={`/blogs/news/${n.handle}`} className="card">
-              <div className="media" style={{ aspectRatio: '1' }}>{n.data.image && <Image src={n.data.image} alt={n.data.imageAlt || n.title} fill sizes="(max-width: 720px) 50vw, 33vw" />}</div>
+            <Link key={n.handle} href={`/blogs/news/${n.handle}`} className="card post">
+              <div className="cover" style={{ aspectRatio: "4/3" }}>{n.data.image && <Image src={n.data.image} alt={n.data.imageAlt || n.title} fill sizes="(max-width: 720px) 50vw, 33vw" />}</div>
               <h3>{n.title}</h3>
               <div className="price">{new Date(n.data.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</div>
             </Link>

@@ -1,0 +1,382 @@
+[
+  {
+    "source": "/pages/original-paintings",
+    "destination": "/pages/collections"
+  },
+  {
+    "source": "/s/8bf4de",
+    "destination": "https://yf0703-ts.myshopify.com/?utm_campaign=8bf4de&utm_source=shareable_link"
+  },
+  {
+    "source": "/portfolio_item/gallery-of-all-paintings",
+    "destination": "/collections/all"
+  },
+  {
+    "source": "/portfolio_item/acrylic-painting-landscape-macclesfield-england",
+    "destination": "/products/back-to-the-country"
+  },
+  {
+    "source": "/portfolio_item/landscape-paintings",
+    "destination": "/collections/landscape-seascape-paintings"
+  },
+  {
+    "source": "/project/acrylic-painting-landscape-macclesfield-england",
+    "destination": "/products/back-to-the-country"
+  },
+  {
+    "source": "/project/landscape-paintings",
+    "destination": "/collections/landscape-seascape-paintings"
+  },
+  {
+    "source": "/portfolio_item/acrylic-painting-pink-hollyhocks",
+    "destination": "/products/summer-abundance"
+  },
+  {
+    "source": "/project/acrylic-painting-pink-hollyhocks",
+    "destination": "/products/summer-abundance"
+  },
+  {
+    "source": "/category/blog",
+    "destination": "/blogs/news"
+  },
+  {
+    "source": "/my-first-art-fair-i-took-a-gamble-and-the-reward-is-priceless",
+    "destination": "/blogs/news/my-first-art-fair-i-took-a-gamble-and-the-reward-is-priceless"
+  },
+  {
+    "source": "/about-me",
+    "destination": "/pages/about-me-details"
+  },
+  {
+    "source": "/paintings",
+    "destination": "/collections/all"
+  },
+  {
+    "source": "/pages/about-me-not-am",
+    "destination": "/pages/about-me-details"
+  },
+  {
+    "source": "/shop",
+    "destination": "/collections/all"
+  },
+  {
+    "source": "/product-tag/oilpainting",
+    "destination": "/collections/all"
+  },
+  {
+    "source": "/product-category/original-paintings/animal-and-pet-portrait-paintings",
+    "destination": "/collections/animal-pet-portrait-paintings"
+  },
+  {
+    "source": "/artist-statement",
+    "destination": "/pages/about-me"
+  },
+  {
+    "source": "/product/inner-chaos",
+    "destination": "/products/inner-chaos"
+  },
+  {
+    "source": "/product/luminous-waves-one",
+    "destination": "/products/luminous-waves-one"
+  },
+  {
+    "source": "/refund_returns",
+    "destination": "/policies/refund-policy"
+  },
+  {
+    "source": "/contact",
+    "destination": "/pages/contact/?srsltid=AfmBOorVj33Hlv1vP52hOlsWhzru487aFSyc4wQDkLuLcei7EckgJAEI"
+  },
+  {
+    "source": "/privacy-policy",
+    "destination": "/policies/privacy-policy"
+  },
+  {
+    "source": "/product/innerbloom",
+    "destination": "/products/innerbloom/"
+  },
+  {
+    "source": "/category/news",
+    "destination": "/blogs/news"
+  },
+  {
+    "source": "/product/magenta-magnificus",
+    "destination": "/products/magenta-magnificus/"
+  },
+  {
+    "source": "/looking-for-matisse",
+    "destination": "/blogs/news/art-competition-my-version-of-a-matisse-painting"
+  },
+  {
+    "source": "/a-tough-year",
+    "destination": "/blogs/news/a-tough-year-resulting-in-my-very-first-portrait-painting"
+  },
+  {
+    "source": "/product-tag/figurative",
+    "destination": "/collections/all"
+  },
+  {
+    "source": "/product/evening-sun",
+    "destination": "/products/evening-sun"
+  },
+  {
+    "source": "/product/autumn-forrest",
+    "destination": "/products/autumn-forrest/"
+  },
+  {
+    "source": "/products/autumn-forest",
+    "destination": "/products/autumn-forrest"
+  },
+  {
+    "source": "/product/sea-breeze",
+    "destination": "/products/sea-breeze/"
+  },
+  {
+    "source": "/product/amazing-grace",
+    "destination": "/products/amazing-grace/"
+  },
+  {
+    "source": "/product/summer-abundance",
+    "destination": "/products/summer-abundance/"
+  },
+  {
+    "source": "/product/luminous-waves-three",
+    "destination": "/products/luminous-waves-three/"
+  },
+  {
+    "source": "/product-category/original-paintings",
+    "destination": "/collections/all"
+  },
+  {
+    "source": "/paintings/landscape-seascape-paintings",
+    "destination": "/collections/landscape-seascape-paintings"
+  },
+  {
+    "source": "/product/abundancy-before-fall",
+    "destination": "/products/abundancy-before-fall/"
+  },
+  {
+    "source": "/paintings/abstract-intuitive-paintings",
+    "destination": "/collections/abstract-intuitive-paintings"
+  },
+  {
+    "source": "/product/luminous-waves-two",
+    "destination": "/products/luminous-waves-two/"
+  },
+  {
+    "source": "/product/all-at-sea",
+    "destination": "/products/all-at-sea/"
+  },
+  {
+    "source": "/product-tag/mixed-media",
+    "destination": "/collections/all"
+  },
+  {
+    "source": "/paintings/botanical-floral-paintings",
+    "destination": "/collections/botanical-floral-paintings"
+  },
+  {
+    "source": "/paintings/animal-pet-portrait-paintings",
+    "destination": "/collections/animal-pet-portrait-paintings"
+  },
+  {
+    "source": "/product/the-scream-for-attention",
+    "destination": "/products/the-scream-for-attention/"
+  },
+  {
+    "source": "/europe-art-fair-mecc-maastricht",
+    "destination": "/blogs/news/a-new-chapter-in-art-roman-van-gelder-exhibits-at-the-europe-art-fair"
+  },
+  {
+    "source": "/product/sunrise-over-mount-toubkal",
+    "destination": "/products/sunrise-over-mount-toubkal/"
+  },
+  {
+    "source": "/product/back-to-the-country",
+    "destination": "/products/back-to-the-country/"
+  },
+  {
+    "source": "/product-category/original-paintings/mixed-media",
+    "destination": "/"
+  },
+  {
+    "source": "/product/a-dance-for-new-beginnings",
+    "destination": "/products/a-dance-for-new-beginnings/"
+  },
+  {
+    "source": "/product/my-version-of-a-matisse",
+    "destination": "/products/my-version-of-a-matisse/"
+  },
+  {
+    "source": "/portfolio_item/oil-painting-lush-flower-bouquet",
+    "destination": "/products/the-shoe-that-fits"
+  },
+  {
+    "source": "/product-category/original-paintings/portrait-paintings",
+    "destination": "/collections/portrait-paintings"
+  },
+  {
+    "source": "/product/the-path-we-used-to-walk",
+    "destination": "/products/the-path-we-used-to-walk/"
+  },
+  {
+    "source": "/product-category/original-paintings/botanical-and-floral-paintings",
+    "destination": "/collections/botanical-floral-paintings"
+  },
+  {
+    "source": "/ive-become-a-member-of-the-national-association-of-visual-artists-nabk",
+    "destination": "/blogs/news/becoming-a-member-of-the-national-association-of-visual-artists-nabk"
+  },
+  {
+    "source": "/join-me-in-november-at-the-art-fair-nationale-kunstdagen-in-gorinchem",
+    "destination": "/blogs/news/national-art-days-discover-roman-van-gelder-s-latest-collection"
+  },
+  {
+    "source": "/art-exhibition-save-the-date-and-join-me-at-the-artist-meeting-in-knokke",
+    "destination": "/blogs/news/art-exhibition-save-the-date-and-visit-me-in-knokke"
+  },
+  {
+    "source": "/basket",
+    "destination": "/collections/all"
+  },
+  {
+    "source": "/tag/association",
+    "destination": "/collections/all"
+  },
+  {
+    "source": "/tag/painting",
+    "destination": "/collections/all"
+  },
+  {
+    "source": "/product/sunflower-fields-forever",
+    "destination": "/products/sunflower-fields-forever"
+  },
+  {
+    "source": "/product/mom",
+    "destination": "/products/mom"
+  },
+  {
+    "source": "/product/i-would-paint-a-granate-for-yaaaa",
+    "destination": "/products/i-would-paint-a-granate-for-yaaaa"
+  },
+  {
+    "source": "/product/little-tigger",
+    "destination": "/products/little-tigger"
+  },
+  {
+    "source": "/product/the-cat-out-of-the-bag",
+    "destination": "/products/the-cat-out-of-the-bag"
+  },
+  {
+    "source": "/product/blue-beach-house",
+    "destination": "/products/blue-beach-house"
+  },
+  {
+    "source": "/product/who-let-the-dogs-out",
+    "destination": "/products/who-let-the-dogs-out"
+  },
+  {
+    "source": "/product/the-shoe-that-fits",
+    "destination": "/products/the-shoe-that-fits"
+  },
+  {
+    "source": "/product/before-the-storm",
+    "destination": "/products/before-the-storm"
+  },
+  {
+    "source": "/product/hubba-bubba-circuit",
+    "destination": "/products/hubba-bubba-circuit"
+  },
+  {
+    "source": "/product/minty-seaweed",
+    "destination": "/products/minty-seaweed"
+  },
+  {
+    "source": "/product/midsummer-nights-6-am",
+    "destination": "/products/midsummer-nights-6-am"
+  },
+  {
+    "source": "/product/midsummer-nights-10-pm",
+    "destination": "/products/midsummer-nights-10-pm"
+  },
+  {
+    "source": "/product/midsummer-nights-6-pm",
+    "destination": "/products/midsummer-nights-6-pm"
+  },
+  {
+    "source": "/product/unforgotten-moments",
+    "destination": "/products/unforgotten-moments"
+  },
+  {
+    "source": "/product/rays-of-light",
+    "destination": "/products/rays-of-light"
+  },
+  {
+    "source": "/product/plums-and-stripes",
+    "destination": "/products/plums-and-stripes"
+  },
+  {
+    "source": "/product/little-jaeger",
+    "destination": "/products/little-jaeger"
+  },
+  {
+    "source": "/product/weather-the-storm",
+    "destination": "/products/weather-the-storm"
+  },
+  {
+    "source": "/product/urban-echos",
+    "destination": "/products/urban-echos"
+  },
+  {
+    "source": "/product/intersecting-paths",
+    "destination": "/products/intersecting-paths"
+  },
+  {
+    "source": "/product/beneath-the-ice-i",
+    "destination": "/products/beneath-the-ice-i"
+  },
+  {
+    "source": "/product/beneath-the-ice-ii",
+    "destination": "/products/beneath-the-ice-ii"
+  },
+  {
+    "source": "/product/maidstone",
+    "destination": "/products/maidstone"
+  },
+  {
+    "source": "/product/gold-finch",
+    "destination": "/products/gold-finch"
+  },
+  {
+    "source": "/product/winters-retreat",
+    "destination": "/products/winters-retreat"
+  },
+  {
+    "source": "/product/tangerine-dream",
+    "destination": "/products/tangerine-dream"
+  },
+  {
+    "source": "/product/winters-warmth",
+    "destination": "/products/winters-warmth"
+  },
+  {
+    "source": "/product/september-sun",
+    "destination": "/products/september-sun"
+  },
+  {
+    "source": "/shop/feed",
+    "destination": "/collections/all"
+  },
+  {
+    "source": "/product-category/original-paintings/oil-paintings",
+    "destination": "/collections/all"
+  },
+  {
+    "source": "/product-tag/canvas",
+    "destination": "/collections/all"
+  },
+  {
+    "source": "/pages/commissions",
+    "destination": "/pages/custom-oil-and-portrait-paintings-for-sale"
+  }
+]

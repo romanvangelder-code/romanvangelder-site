@@ -3,7 +3,7 @@ import createMollieClient from '@mollie/api-client';
 export function mollie() {
   const apiKey = process.env.MOLLIE_API_KEY;
   if (!apiKey) throw new Error('MOLLIE_API_KEY ontbreekt');
-  return createMollieClient({ apiKey });
+  return createMollieClient({ apiKey, ...(process.env.MOLLIE_API_ENDPOINT ? { apiEndpoint: process.env.MOLLIE_API_ENDPOINT } : {}) });
 }
 
 export const baseUrl = () =>

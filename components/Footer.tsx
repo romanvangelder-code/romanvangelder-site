@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
+import NewsletterForm from './NewsletterForm';
 
 const icons: Record<string, React.ReactNode> = {
   Facebook: <path d="M14 8h2V5h-2.5C11 5 10 6.6 10 8.6V10H8v3h2v7h3v-7h2.4l.6-3h-3V8.8c0-.5.3-.8 1-.8Z" />,
@@ -13,6 +14,13 @@ export default function Footer() {
   return (
     <footer>
       <div className="footer">
+        <div className="wrap newsletter-row">
+          <div>
+            <p style={{ color: '#ccc', margin: 0 }}>Get exclusive previews of new paintings and exhibitions.</p>
+            <h2 className="newsletter-title">Join our email list</h2>
+          </div>
+          <NewsletterForm />
+        </div>
         <div className="wrap footer-grid">
           <div>
             <img src="/images/site/logo-white.png" alt="Roman van Gelder Fine Art" width={96} height={66} style={{ width: 96, marginBottom: 16 }} />

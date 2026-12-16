@@ -108,9 +108,9 @@ p { margin: 0 0 1em; }
 @media (max-width: 900px) { .grid-large, .grid-4, .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-small { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 640px) { .grid-large, .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 28px 10px; } .grid-small { grid-template-columns: repeat(3, 1fr); } }
 .card { text-decoration: none; display: block; }
-/* Alle schilderijen in een kader van dezelfde hoogte; het hele werk blijft zichtbaar */
-.card .media { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--soft); display: flex; align-items: center; justify-content: center; }
-.card .media img { width: 100%; height: 100%; object-fit: contain; transition: transform .6s ease; }
+/* Alle foto's in een kader van dezelfde hoogte, helemaal gevuld */
+.card .media { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--soft); }
+.card .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .card:hover .media img { transform: scale(1.03); }
 .card h3 { font-family: var(--font-body); font-size: 15px; color: var(--fg); margin: 12px 0 2px; line-height: 1.35; }
 .card .price { font-family: var(--font-heading); font-size: 13px; color: var(--muted); }
@@ -148,15 +148,14 @@ p { margin: 0 0 1em; }
 .product { display: grid; grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); gap: clamp(24px, 3.5vw, 56px); align-items: start; }
 .pgallery { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .pgallery-item { padding: 0; border: 0; background: var(--soft); cursor: zoom-in; display: block; aspect-ratio: 4 / 5; overflow: hidden; }
-.pgallery-item img { width: 100%; height: 100%; object-fit: contain; }
-.pgallery-item:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+.pgallery-item img { width: 100%; height: 100%; object-fit: cover; }
 .dots { display: none; }
 @media (max-width: 860px) {
   .product { grid-template-columns: 1fr; }
   .product > div:first-child { margin-inline: calc(-1 * var(--gutter)); }
   .pgallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 0; }
   .pgallery::-webkit-scrollbar { display: none; }
-  .pgallery-item, .pgallery-item:first-child:nth-last-child(odd) { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 5; }
+  .pgallery-item { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 5; }
   .dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
   .dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
   .dots span.on { background: var(--fg); }
@@ -266,3 +265,14 @@ p { margin: 0 0 1em; }
 .consent .actions { display: flex; gap: 8px; margin-top: 12px; }
 .consent .btn { padding: 9px 18px; font-size: 13px; }
 .prose > :first-child { margin-top: 0; }
+
+/* Newsletter */
+.newsletter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid #4a4a4a; }
+@media (max-width: 760px) { .newsletter-row { grid-template-columns: 1fr; } }
+.footer h2.newsletter-title { font-family: var(--font-heading); font-weight: 400; text-transform: none; font-size: 1.6rem; color: #fff; margin: 6px 0 0; }
+.newsletter { position: relative; }
+.newsletter input[type=email] { width: 100%; font: inherit; color: #fff; background: transparent; border: 1px solid #999; border-radius: 100px; padding: 15px 56px 15px 22px; }
+.newsletter input::placeholder { color: #bbb; }
+.newsletter button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #fff; padding: 8px; cursor: pointer; }
+.newsletter-done, .newsletter-error { color: #fff; margin: 10px 0 0; }
+.newsletter-error { color: #ffb4b4; }

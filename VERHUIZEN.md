@@ -72,7 +72,7 @@ Daarna: Shopify admin → Settings → Plan → **Deactivate store**.
 
 ## Wat er anders is dan bij Shopify
 
-- **Nieuwsbrief-aanmelding** (Shopify Email) is niet meegenomen. Wil je die terug, dan kan dat met bijvoorbeeld Mailchimp of MailerLite.
+- **Nieuwsbrief**: aanmeldingen komen in Resend (Audience → Contacts), en je krijgt van elke aanmelding een mail. De nieuwsbrief zelf verstuur je vanuit Resend via **Broadcasts**. Bestaande abonnees uit Shopify: Shopify admin → Customers → filter *Email subscription: subscribed* → Export, en importeer dat CSV-bestand in Resend (Contacts → Import).
 - **Reviews** (Judge.me) zijn niet meegenomen; die app werkt alleen op Shopify.
-- **Shopify Forms** (opdrachtformulier) is vervangen door een eigen formulier dat naar je mailbox gaat.
+- **Shopify Forms** (opdrachtformulier) is vervangen door een eigen formulier dat naar je mailbox gaat. Contact-, opdracht- en nieuwsbriefformulieren werken zodra `RESEND_API_KEY` in Vercel staat.
 - **Kortingscodes** zijn er (nog) niet.

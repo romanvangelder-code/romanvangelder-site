@@ -53,7 +53,7 @@ export default async function CollectionPage({ params }: Props) {
   if (!d) notFound();
   const story = storyPage[handle] ? getPage(storyPage[handle]) : undefined;
   const [intro, ...rest] = d.c.description.split('\n\n');
-  const items = d.items.map(({ handle, title, price, status, images, added, featured }) => ({ handle, title, price, status, images: images.slice(0, 1), added, featured }));
+  const items = d.items.map(({ handle, title, price, status, images, added, featured }) => ({ handle, title, price, status, images: images.slice(0, 6), added, featured }));
   return (
     <>
       <JsonLd data={[collectionLd(d.c, d.items, d.c.seoDescription || undefined), breadcrumbLd([{ name: 'Home', url: '/' }, { name: d.c.title, url: `/collections/${handle}` }])]} />

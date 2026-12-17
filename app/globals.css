@@ -144,7 +144,14 @@ p { margin: 0 0 1em; }
 .carousel-btn.next { right: -14px; }
 .carousel-btn[disabled] { opacity: 0; pointer-events: none; }
 @media (max-width: 900px) { .carousel-track { grid-auto-columns: 44%; } }
-@media (max-width: 640px) { .carousel-track { grid-auto-columns: 62%; } .carousel-btn { display: none; } }
+@media (max-width: 640px) {
+  .carousel-track { grid-auto-columns: 62%; }
+  /* Op mobiel kleine pijltjes binnen de rand, als hint dat je kunt vegen */
+  .carousel-btn { width: 32px; height: 32px; background: rgba(255,255,255,.9); }
+  .carousel-btn svg { width: 16px; height: 16px; }
+  .carousel-btn.prev { left: 6px; }
+  .carousel-btn.next { right: 6px; }
+}
 
 /* Prose */
 .prose h2 { margin-top: 1.4em; }

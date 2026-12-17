@@ -28,15 +28,15 @@ export default function Home() {
         <hr />
       </section>
 
-      <section className="wrap" style={{ paddingBottom: 'clamp(40px, 5vw, 72px)' }}>
+      <section className="wrap" style={{ paddingBottom: 'var(--section-space)' }}>
         <Carousel label="Featured paintings" perView={4}>
           {featured.map((a, i) => <ArtworkCard key={a.handle} a={a} priority={i < 4} sizes="(max-width: 640px) 62vw, (max-width: 900px) 44vw, 25vw" />)}
         </Carousel>
-        <p className="center" style={{ marginTop: 32 }}><Link className="btn" href="/collections/all">View all paintings</Link></p>
+        <p className="center" style={{ marginTop: 'var(--title-space)' }}><Link className="btn" href="/collections/all">View all paintings</Link></p>
       </section>
 
       <section className="band split">
-        <div className="text" style={{ marginLeft: 'auto' }}>
+        <div className="text">
           <h3>Painting Everlasting Memories</h3>
           <p>
             Driven by my own desire to hold onto precious memories, I paint everlasting natural beauty with museum-quality precision, creating art that
@@ -62,7 +62,7 @@ export default function Home() {
       </section>
 
       <section className="wrap section">
-        <h2 className="center" style={{ marginBottom: 40 }}>My Artist Values</h2>
+        <h2 className="center">My Artist Values</h2>
         <div className="values">
           <div>
             <img className="ico" src="/images/site/icon-friendly.png" alt="" />

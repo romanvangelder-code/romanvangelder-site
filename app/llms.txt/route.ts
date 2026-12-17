@@ -17,6 +17,7 @@ export function GET() {
     `- Based in: Oud-Beijerland, South Holland, the Netherlands`,
     `- Exhibitions: EuropArtFair (MECC Maastricht, 2025), National Art Days Gorinchem (2025), Artist Meeting Knokke (Belgium), Hoeksche Waard Town Hall (2026)`,
     `- Member of NABK (Dutch association of visual artists)`,
+    `- Languages: English (${site.url}), Dutch (${site.url}/nl), German (${site.url}/de), French (${site.url}/fr)`,
     `- Shipping: Netherlands €5.45, EU €18, selected countries outside the EU €19.95, free pickup in Oud-Beijerland. 14-day returns.`,
     '',
     '## Key pages',

@@ -8,13 +8,29 @@ const fromShopify = (shopifyRedirects as { source: string; destination: string }
 
 const config: NextConfig = {
   trailingSlash: false,
+  experimental: { globalNotFound: true },
   images: { qualities: [75, 85], formats: ['image/avif', 'image/webp'], minimumCacheTTL: 2678400 },
   // Testadressen op *.vercel.app niet laten indexeren door Google (alleen www.romanvangelder.com).
   async headers() {
     return [{ source: '/:path*', has: [{ type: 'host', value: '(?<h>.*)\\.vercel\\.app' }], headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];
   },
+  // Engels staat zonder taalvoorvoegsel op de site: /products/x wordt intern /en/products/x.
+  // Nederlands, Duits en Frans staan onder /nl, /de en /fr (zie app/[lang] en lib/i18n).
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/en' },
+        { source: '/:path((?!(?:en|nl|de|fr|api|_next|images)(?:/|$))(?!.*\\.[a-z0-9]+$).+)', destination: '/en/:path' },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
+      // /en/... bestaat alleen intern; bezoekers en Google gebruiken het adres zonder /en.
+      { source: '/en', destination: '/', permanent: true },
+      { source: '/en/:path*', destination: '/:path*', permanent: true },
       ...fromShopify,
       // Shopify-specifieke URL-patronen
       { source: '/collections/:c/products/:p', destination: '/products/:p', permanent: true },

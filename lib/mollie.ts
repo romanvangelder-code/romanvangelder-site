@@ -6,7 +6,15 @@ export function mollie() {
   return createMollieClient({ apiKey, ...(process.env.MOLLIE_API_ENDPOINT ? { apiEndpoint: process.env.MOLLIE_API_ENDPOINT } : {}) });
 }
 
-export const baseUrl = () =>
+// Gebruik het adres waarop de klant de site bezoekt (www.romanvangelder.com of de vercel.app-testlink),
+// zodat na de domeinverhuizing niets aangepast hoeft te worden. Alleen eigen hosts worden vertrouwd.
+export const baseUrl = (req?: Request) => {
+  const host = req?.headers.get('x-forwarded-host') || req?.headers.get('host') || '';
+  if (/^(www\.)?romanvangelder\.com$|^romanvangelder-site[\w-]*\.vercel\.app$/.test(host)) return `https://${host}`;
+  return fallbackUrl();
+};
+
+const fallbackUrl = () =>
   process.env.SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
 

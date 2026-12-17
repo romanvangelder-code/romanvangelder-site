@@ -32,7 +32,7 @@ export async function POST(req: Request) {
     ref, items: handles, name, email, phone: s(b.phone, 40), country, pickup, shipping,
     ...(pickup ? {} : { address: s(b.address), postalCode: s(b.postalCode, 20), city: s(b.city, 100) }),
   };
-  const base = baseUrl();
+  const base = baseUrl(req);
   try {
     const payment = await mollie().payments.create({
       amount: { currency: 'EUR', value: total.toFixed(2) },

@@ -72,7 +72,7 @@ Daarna: Shopify admin → Settings → Plan → **Deactivate store**.
 
 ## Wat er anders is dan bij Shopify
 
-- **Nieuwsbrief**: van elke aanmelding krijg je een mail op contact@romanvangelder.com; zet die adressen in je nieuwsbriefprogramma. Bestaande abonnees uit Shopify: Shopify admin → Customers → filter *Email subscription: subscribed* → Export, en importeer dat CSV-bestand in je nieuwsbriefprogramma.
+- **Nieuwsbrief**: aanmeldingen gaan rechtstreeks naar MailerLite, groep *Nieuwsbrief*, zodra `MAILERLITE_API_KEY` in Vercel staat (MailerLite → Integrations → MailerLite API → Generate new token). Je krijgt van elke aanmelding ook een mail op contact@romanvangelder.com. De bestaande abonnees uit Shopify staan al in die groep.
 - **Reviews**: de 5 bestaande Judge.me-reviews staan vast op de site (content/reviews.json). Nieuwe reviews voeg je daar toe.
 - **Shopify Forms** (opdrachtformulier) is vervangen door een eigen formulier dat naar je mailbox gaat. Alle formulieren mailen via je TransIP-mailbox.
 - **Kortingscodes** zijn er (nog) niet.

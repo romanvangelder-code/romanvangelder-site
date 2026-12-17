@@ -30,6 +30,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${ovo.variable}`}>
       <body>
+        {/* Alleen iPhone/iPad: voorkom dat Safari vanzelf inzoomt (en ingezoomd blijft) bij invulvelden. Zelf zoomen met twee vingers blijft werken. */}
+        <script dangerouslySetInnerHTML={{ __html: "if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1')}" }} />
         <a className="skip" href="#main">Skip to content</a>
         <JsonLd data={[personLd(), organizationLd(), websiteLd()]} />
         <CartProvider>

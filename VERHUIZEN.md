@@ -26,7 +26,7 @@ Volg de stappen op volgorde. Shopify blijft gewoon draaien tot en met stap 7, du
 
 ## 4. Live-sleutel
 
-Vervang in Vercel `MOLLIE_API_KEY` door de **live**-sleutel (`live_…`) en redeploy.
+Vervang in Vercel `MOLLIE_API_KEY` door de **live**-sleutel (`live_…`) en redeploy. Controleer daarna met een bestelling tot aan de Mollie-betaalpagina: daar mag geen "test mode" meer staan. Sluit de pagina dan; er wordt niets afgeschreven zolang je niet betaalt.
 
 ## 5. Verlaag de TTL (een dag van tevoren)
 

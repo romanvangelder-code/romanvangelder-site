@@ -11,6 +11,9 @@
   --radius: 14px;
   --page: 1600px;
   --gutter: clamp(16px, 3vw, 40px);
+  /* Eén vaste verticale ruimte tussen secties, en tussen een sectietitel en de inhoud */
+  --section-space: clamp(40px, 5vw, 72px);
+  --title-space: 32px;
   --font-body: var(--font-inter), system-ui, sans-serif;
   --font-heading: var(--font-ovo), Georgia, serif;
 }
@@ -30,7 +33,10 @@ h6 { font-size: 1rem; }
 p { margin: 0 0 1em; }
 .wrap { max-width: var(--page); margin: 0 auto; padding-inline: var(--gutter); }
 .narrow { max-width: 860px; margin: 0 auto; padding-inline: var(--gutter); }
-.section { padding-block: clamp(40px, 5vw, 72px); }
+.section { padding-block: var(--section-space); }
+/* Twee witte secties onder elkaar: één keer ruimte, niet dubbel */
+.section:not(.band) + .section:not(.band) { padding-top: 0; }
+.section > h1:first-child, .section > h2:first-child { margin-bottom: var(--title-space); }
 .band { background: var(--gray); }
 .center { text-align: center; }
 .muted { color: var(--soft-text); }
@@ -82,7 +88,7 @@ p { margin: 0 0 1em; }
 .hero h1 { max-width: 560px; font-size: clamp(2.2rem, 3.6vw, 3rem); }
 .hero p { font-weight: 600; max-width: 460px; }
 @media (max-width: 720px) { .hero { height: 460px; align-items: flex-end; } .hero .wrap { padding-bottom: 40px; } }
-.page-band { background: var(--gray); padding-block: clamp(36px, 5vw, 56px); text-align: center; }
+.page-band { background: var(--gray); padding-block: var(--section-space); text-align: center; }
 .page-band h1 { color: var(--accent); margin: 0; }
 .page-band p { margin: 12px auto 0; max-width: 640px; color: var(--muted); }
 .page-hero { position: relative; height: 300px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; overflow: hidden; }
@@ -93,10 +99,10 @@ p { margin: 0 0 1em; }
 .page-hero p { margin: 10px 0 0; font-size: 15px; }
 
 /* Welcome */
-.welcome { text-align: center; padding-top: clamp(40px, 5vw, 64px); }
+.welcome { text-align: center; padding-top: var(--section-space); }
 .welcome img { height: 56px; width: auto; margin: 0 auto 12px; }
 .welcome h2 { font-size: clamp(1.7rem, 2.6vw, 2.25rem); margin-bottom: 18px; }
-.welcome hr { border: 0; border-top: 1px solid var(--fg); margin: 0 0 32px; }
+.welcome hr { border: 0; border-top: 1px solid var(--fg); margin: 0 0 var(--title-space); }
 
 /* Cards & grids */
 .grid { display: grid; gap: 40px 12px; align-items: start; }
@@ -119,7 +125,7 @@ p { margin: 0 0 1em; }
 .cover { position: relative; aspect-ratio: 3/4; overflow: hidden; }
 .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .card:hover .cover img { transform: scale(1.03); }
-.section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+.section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: var(--title-space); }
 .section-head h2, .section-head h3 { margin: 0; }
 .section-head a { white-space: nowrap; font-size: 14px; color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
 
@@ -191,7 +197,9 @@ p { margin: 0 0 1em; }
 
 /* Home sections */
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
-.split .text { padding: clamp(32px, 4vw, 56px) var(--gutter); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; max-width: 720px; }
+/* Tekst begint op dezelfde lijn als de rest van de pagina, ook op brede schermen */
+.split .text { padding: var(--section-space) var(--gutter); padding-left: max(var(--gutter), calc(100% - var(--page) / 2 + var(--gutter))); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.split .text > p { max-width: 640px; }
 .split .text img.sig { width: 190px; height: auto; margin-top: 24px; }
 .split .photo { position: relative; min-height: 420px; }
 .split .photo img { object-fit: cover; }
@@ -204,7 +212,7 @@ p { margin: 0 0 1em; }
 .values .ico { height: 44px; width: auto; margin: 0 auto 10px; }
 .values h3 { text-align: center; font-size: clamp(1.5rem, 2.2vw, 2rem); }
 @media (max-width: 760px) { .values { grid-template-columns: 1fr; } }
-.reviews-summary { text-align: center; margin-bottom: 32px; }
+.reviews-summary { text-align: center; margin-bottom: var(--title-space); }
 .stars { color: var(--accent); letter-spacing: 2px; font-size: 18px; }
 .review { text-align: center; padding: 0 32px; }
 .review p { font-size: 14px; margin: 8px 0; }

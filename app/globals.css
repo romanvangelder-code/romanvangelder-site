@@ -47,7 +47,7 @@ p { margin: 0 0 1em; }
 .muted { color: var(--soft-text); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); color: #fff; border: 0; border-radius: var(--radius); padding: 15px 26px; font: inherit; font-size: 14px; text-decoration: none; cursor: pointer; transition: background .2s; }
-.btn:hover { background: #6c604e; }
+.btn:hover { background: #8e7e67; }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
 .btn-outline { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .btn-outline:hover { background: var(--accent); color: #fff; }
@@ -308,3 +308,45 @@ p { margin: 0 0 1em; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .card .media::before, .cover::before, .pgallery-item::before { animation-duration: 2.4s; } }
+
+/* ---- Animaties zoals in het oude Shopify-thema (Horizon) ---- */
+/* Zachte overgang tussen pagina's */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: .125s ease-in-out both fadeOut; }
+::view-transition-new(root) { animation: .2s cubic-bezier(.16,1,.3,1) both fadeIn, .2s cubic-bezier(.16,1,.3,1) both slideInTop; }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes fadeOut { to { opacity: 0; } }
+@keyframes slideInTop { from { transform: translateY(-8px); } }
+@keyframes slideInRight { from { transform: translateX(100%); } }
+@keyframes menuItemIn { from { opacity: 0; transform: translateX(-12px); } }
+
+/* Winkelwagen schuift in van rechts */
+.drawer-bg { animation: fadeIn .2s ease both; }
+.drawer { animation: slideInRight .3s cubic-bezier(.16,1,.3,1) both; }
+
+/* Mobiel menu: items komen een voor een in beeld */
+@media (max-width: 900px) {
+  .nav.open { animation: fadeIn .2s ease both; }
+  .nav.open > li { animation: menuItemIn .3s cubic-bezier(.16,1,.3,1) both; }
+  .nav.open > li:nth-child(2) { animation-delay: .03s; }
+  .nav.open > li:nth-child(3) { animation-delay: .06s; }
+  .nav.open > li:nth-child(4) { animation-delay: .09s; }
+  .nav.open > li:nth-child(5) { animation-delay: .12s; }
+  .nav.open > li:nth-child(6) { animation-delay: .15s; }
+  .nav.open > li:nth-child(n+7) { animation-delay: .18s; }
+}
+
+/* Kaarten: foto's doorbladeren met pijltjes bij hover */
+.card .media { position: relative; }
+.card-img { animation: fadeIn .25s ease both; }
+.card-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: var(--fg); display: grid; place-items: center; cursor: pointer; opacity: 0; transition: opacity .2s, background .2s; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.card-arrow.prev { left: 8px; }
+.card-arrow.next { right: 8px; }
+.card:hover .card-arrow, .card-arrow:focus-visible { opacity: 1; }
+.card-arrow:hover { background: #fff; }
+@media (hover: none) { .card-arrow { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root), .drawer, .drawer-bg, .nav.open, .nav.open > li, .card-img { animation: none; }
+  .card .media img, .cover img { transition: none; }
+}

@@ -295,3 +295,13 @@ p { margin: 0 0 1em; }
 .newsletter button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #fff; padding: 8px; cursor: pointer; }
 .newsletter-done, .newsletter-error { color: #fff; margin: 10px 0 0; }
 .newsletter-error { color: #ffb4b4; }
+
+/* Laadicoon: draait in elk fotokader tot de foto geladen is (de foto schuift eroverheen) */
+.card .media, .cover, .pgallery-item { position: relative; }
+.card .media img, .pgallery-item img { position: relative; }
+.card .media:has(img)::before, .cover:has(img)::before, .pgallery-item:has(img)::before {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px;
+  border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .card .media::before, .cover::before, .pgallery-item::before { animation-duration: 2.4s; } }

@@ -5,3 +5,6 @@ node_modules
 .vercel
 *.tsbuildinfo
 next-env.d.ts
+
+# Wordt automatisch aangemaakt door next dev
+AGENTS.md

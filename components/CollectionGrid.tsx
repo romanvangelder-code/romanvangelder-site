@@ -58,7 +58,7 @@ export default function CollectionGrid({ items }: { items: Item[] }) {
         </div>
       </div>
       <div className={`grid ${cols === 'small' ? 'grid-small' : 'grid-large'}`}>
-        {list.map((a, i) => <ArtworkCard key={a.handle} a={a} priority={i < 5} />)}
+        {list.map((a, i) => <ArtworkCard key={a.handle} a={a} priority={i === 0} eager={i > 0 && i < 6} />)}
       </div>
     </>
   );

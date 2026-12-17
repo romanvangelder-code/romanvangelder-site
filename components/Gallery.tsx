@@ -29,7 +29,7 @@ export default function Gallery({ images }: { images: Img[] }) {
       <div className="pgallery" ref={track} onScroll={onScroll}>
         {images.map((im, n) => (
           <button key={im.src} className="pgallery-item" onClick={() => setZoom(n)} aria-label={`Enlarge photo ${n + 1}`}>
-            <Image src={im.src} alt={im.alt} width={im.width} height={im.height} sizes="(max-width: 860px) 100vw, 33vw" priority={n < 2} />
+            <Image src={im.src} alt={im.alt} width={im.width} height={im.height} sizes="(max-width: 860px) 100vw, 33vw" preload={n === 0} fetchPriority={n === 0 ? 'high' : undefined} loading={n < 2 ? 'eager' : undefined} />
           </button>
         ))}
       </div>

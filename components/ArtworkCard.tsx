@@ -8,7 +8,7 @@ import { formatPrice } from '@/lib/site';
 type CardData = Pick<Artwork, 'handle' | 'title' | 'price' | 'status' | 'images'>;
 
 // Zoals in het oude Shopify-thema: bij hover verschijnen pijltjes om door de foto's van een werk te bladeren.
-export default function ArtworkCard({ a, priority = false, sizes = '(max-width: 720px) 50vw, (max-width: 1100px) 33vw, 20vw' }: { a: CardData; priority?: boolean; sizes?: string }) {
+export default function ArtworkCard({ a, priority = false, eager = false, sizes = '(max-width: 720px) 50vw, (max-width: 1100px) 33vw, 20vw' }: { a: CardData; priority?: boolean; eager?: boolean; sizes?: string }) {
   const [i, setI] = useState(0);
   const n = a.images.length;
   const img = a.images[i] ?? a.images[0];
@@ -21,7 +21,7 @@ export default function ArtworkCard({ a, priority = false, sizes = '(max-width: 
     <Link href={`/products/${a.handle}`} className="card">
       <div className="media">
         {a.status === 'sold' && <span className="badge">Sold out</span>}
-        {img && <Image key={img.src} className="card-img" src={img.src} alt={img.alt} width={img.width} height={img.height} sizes={sizes} priority={priority && i === 0} />}
+        {img && <Image key={img.src} className="card-img" src={img.src} alt={img.alt} width={img.width} height={img.height} sizes={sizes} preload={priority && i === 0} fetchPriority={priority && i === 0 ? 'high' : undefined} loading={priority || eager ? 'eager' : undefined} />}
         {n > 1 && (
           <>
             <button type="button" className="card-arrow prev" aria-label={`Previous photo of ${a.title}`} onClick={step(-1)}>

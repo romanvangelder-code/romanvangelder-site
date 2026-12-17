@@ -23,7 +23,7 @@ export default function Footer() {
         </div>
         <div className="wrap footer-grid">
           <div>
-            <img src="/images/site/logo-white.png" alt="Roman van Gelder Fine Art" width={96} height={66} style={{ width: 96, marginBottom: 16 }} />
+            <img src="/images/site/logo-white.png" alt="Roman van Gelder Fine Art" width={96} height={66} loading="lazy" style={{ width: 96, marginBottom: 16 }} />
             <p style={{ maxWidth: 400, color: '#ccc' }}>
               Original, hand-painted fine art by Dutch artist Roman van Gelder from Oud-Beijerland, the Netherlands. {site.charity}
             </p>

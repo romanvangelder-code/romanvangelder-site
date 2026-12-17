@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { track } from '@/lib/analytics';
 
 export default function ContactForm({ kind = 'contact', subject }: { kind?: 'contact' | 'commission'; subject?: string }) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -8,6 +9,7 @@ export default function ContactForm({ kind = 'contact', subject }: { kind?: 'con
     setState('sending');
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, kind, subject }) });
+    if (res.ok) track('generate_lead', { form: kind });
     setState(res.ok ? 'sent' : 'error');
   }
   if (state === 'sent') return <p className="notice">Thank you for your message! I will get back to you within two working days.</p>;

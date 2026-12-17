@@ -1,8 +1,9 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/components/Cart';
 import { formatPrice, shippingFor, euCountries, intCountries } from '@/lib/site';
+import { trackItems, toItem } from '@/lib/analytics';
 
 const names = typeof Intl !== 'undefined' && 'DisplayNames' in Intl ? new Intl.DisplayNames(['en'], { type: 'region' }) : null;
 const countries = ['NL', ...euCountries, ...intCountries].map((c) => ({ code: c, name: names?.of(c) || c })).sort((a, b) => (a.code === 'NL' ? -1 : b.code === 'NL' ? 1 : a.name.localeCompare(b.name)));
@@ -15,11 +16,19 @@ export default function CheckoutForm() {
   const [error, setError] = useState('');
   const subtotal = items.reduce((s, i) => s + i.price, 0);
   const shipping = shippingFor(country, pickup);
+  // De winkelwagen komt pas na het laden uit localStorage; verstuur begin_checkout zodra er werken in zitten.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current || !items.length) return;
+    started.current = true;
+    trackItems('begin_checkout', items.map(toItem));
+  }, [items]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true);
     setError('');
+    trackItems('add_payment_info', items.map(toItem), { shipping_tier: pickup ? 'pickup' : country });
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const res = await fetch('/api/checkout', {
       method: 'POST',

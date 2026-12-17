@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { mollie, type OrderMeta } from '@/lib/mollie';
 import ClearCart from './ClearCart';
+import Track from '@/components/Track';
+import { getArtwork } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'Your order | Roman van Gelder Fine Art', robots: { index: false } };
 
@@ -24,6 +26,14 @@ export default async function Order() {
       {paid ? (
         <>
           <ClearCart />
+          {meta && (
+            <Track
+              event="purchase"
+              once={meta.ref}
+              items={meta.items.map((h) => { const a = getArtwork(h); return { item_id: h, item_name: a?.title || h, price: a?.price || 0, quantity: 1 }; })}
+              extra={{ transaction_id: meta.ref, shipping: meta.shipping }}
+            />
+          )}
           <h1>Thank you{meta ? `, ${meta.name.split(' ')[0]}` : ''}!</h1>
           <p>Your payment has been received{meta ? ` (order ${meta.ref})` : ''}. You will receive a confirmation email shortly.</p>
           <p>{meta?.pickup ? 'I will contact you to arrange a time to pick up your painting.' : 'I will pack your painting with care and send you track and trace as soon as it ships.'}</p>

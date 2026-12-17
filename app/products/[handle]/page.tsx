@@ -8,6 +8,7 @@ import ArtworkSlider from '@/components/ArtworkSlider';
 import Reviews from '@/components/Reviews';
 import { AddToCart } from '@/components/Cart';
 import JsonLd from '@/components/JsonLd';
+import Track from '@/components/Track';
 import { artworkLd, breadcrumbLd } from '@/lib/schema';
 
 type Props = { params: Promise<{ handle: string }> };
@@ -46,6 +47,7 @@ export default async function ProductPage({ params }: Props) {
     <>
     <div className="wrap">
       <JsonLd data={[...artworkLd(a), breadcrumbLd(crumbs)]} />
+      <Track event="view_item" items={[{ item_id: a.handle, item_name: a.title, price: a.price, quantity: 1, ...(col ? { item_category: col.title } : {}) }]} extra={{ item_status: a.status }} />
       <nav className="breadcrumb" aria-label="Breadcrumb">
         {crumbs.map((c, i) => (
           <span key={c.url}>{i > 0 && ' / '}{i < crumbs.length - 1 ? <Link href={c.url}>{c.name}</Link> : c.name}</span>

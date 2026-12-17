@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { track } from '@/lib/analytics';
 
 export default function NewsletterForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
@@ -10,7 +11,7 @@ export default function NewsletterForm() {
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const res = await fetch('/api/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     const json = await res.json().catch(() => ({}));
-    if (res.ok) setState('done');
+    if (res.ok) { track('sign_up', { method: 'newsletter' }); setState('done'); }
     else { setState('error'); setMsg(json.error || 'Something went wrong.'); }
   }
   if (state === 'done') return <p className="newsletter-done">Thank you! You are on the list.</p>;

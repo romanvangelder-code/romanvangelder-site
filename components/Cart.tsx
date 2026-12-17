@@ -2,6 +2,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { formatPrice } from '@/lib/site';
+import { trackItems, toItem } from '@/lib/analytics';
 
 export type CartItem = { handle: string; title: string; price: number; image: string; size: string };
 type Ctx = { items: CartItem[]; add: (i: CartItem) => void; remove: (h: string) => void; clear: () => void; open: boolean; setOpen: (o: boolean) => void };
@@ -17,8 +18,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const save = (next: CartItem[]) => { setItems(next); localStorage.setItem(KEY, JSON.stringify(next)); };
   const value: Ctx = {
     items,
-    add: (i) => { save([...items.filter((x) => x.handle !== i.handle), i]); setOpen(true); },
-    remove: (h) => save(items.filter((x) => x.handle !== h)),
+    add: (i) => {
+      if (!items.some((x) => x.handle === i.handle)) trackItems('add_to_cart', [toItem(i)]);
+      save([...items.filter((x) => x.handle !== i.handle), i]);
+      setOpen(true);
+    },
+    remove: (h) => {
+      const gone = items.find((x) => x.handle === h);
+      if (gone) trackItems('remove_from_cart', [toItem(gone)]);
+      save(items.filter((x) => x.handle !== h));
+    },
     clear: () => save([]),
     open,
     setOpen,

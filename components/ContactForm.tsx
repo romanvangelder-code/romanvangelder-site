@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useLang } from './Lang';
+import { track } from '@/lib/analytics';
 
 export default function ContactForm({ kind = 'contact', subject }: { kind?: 'contact' | 'commission'; subject?: string }) {
   const { lang, t: d } = useLang();
@@ -11,6 +12,7 @@ export default function ContactForm({ kind = 'contact', subject }: { kind?: 'con
     setState('sending');
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, kind, subject, lang }) });
+    if (res.ok) track('generate_lead', { form: kind });
     setState(res.ok ? 'sent' : 'error');
   }
   if (state === 'sent') return <p className="notice">{t.thanks}</p>;

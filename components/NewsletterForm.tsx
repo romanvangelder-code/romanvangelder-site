@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useLang } from './Lang';
+import { track } from '@/lib/analytics';
 
 export default function NewsletterForm() {
   const { lang, t: d } = useLang();
@@ -13,7 +14,7 @@ export default function NewsletterForm() {
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const res = await fetch('/api/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, lang }) });
     const json = await res.json().catch(() => ({}));
-    if (res.ok) setState('done');
+    if (res.ok) { track('sign_up', { method: 'newsletter' }); setState('done'); }
     else { setState('error'); setMsg(lang === 'en' ? json.error || t.error : t.error); }
   }
   if (state === 'done') return <p className="newsletter-done">{t.done}</p>;

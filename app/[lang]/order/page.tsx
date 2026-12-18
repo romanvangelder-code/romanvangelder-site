@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { mollie, type OrderMeta } from '@/lib/mollie';
 import ClearCart from './ClearCart';
+import Track from '@/components/Track';
+import { getArtwork } from '@/lib/content';
 import { dict, href, type Lang } from '@/lib/i18n';
 
 type Props = { params: Promise<{ lang: string }> };
@@ -31,6 +33,14 @@ export default async function Order({ params }: Props) {
       {paid ? (
         <>
           <ClearCart />
+          {meta && (
+            <Track
+              event="purchase"
+              once={meta.ref}
+              items={meta.items.map((h) => { const a = getArtwork(h); return { item_id: h, item_name: a?.title || h, price: a?.price || 0, quantity: 1 }; })}
+              extra={{ transaction_id: meta.ref, shipping: meta.shipping }}
+            />
+          )}
           <h1>{t.thanks(meta ? meta.name.split(' ')[0] : '')}</h1>
           <p>{t.received(meta?.ref || '')}</p>
           <p>{meta?.pickup ? t.pickup : t.ship}</p>

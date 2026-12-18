@@ -1,10 +1,11 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/components/Cart';
 import { shippingFor, euCountries, intCountries } from '@/lib/site';
 import { formatPriceIn, type Lang } from '@/lib/i18n';
 import { useLang } from '@/components/Lang';
+import { trackItems, toItem } from '@/lib/analytics';
 
 // Landenlijst in de taal van de bezoeker; het land van die taal staat bovenaan.
 const first: Record<Lang, string> = { en: 'NL', nl: 'NL', de: 'DE', fr: 'FR' };
@@ -26,11 +27,19 @@ export default function CheckoutForm() {
   const [error, setError] = useState('');
   const subtotal = items.reduce((s, i) => s + i.price, 0);
   const shipping = shippingFor(country, pickup);
+  // De winkelwagen komt pas na het laden uit localStorage; verstuur begin_checkout zodra er werken in zitten.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current || !items.length) return;
+    started.current = true;
+    trackItems('begin_checkout', items.map(toItem));
+  }, [items]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true);
     setError('');
+    trackItems('add_payment_info', items.map(toItem), { shipping_tier: pickup ? 'pickup' : country });
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const res = await fetch('/api/checkout', {
       method: 'POST',

@@ -10,6 +10,7 @@ import Reviews from '@/components/Reviews';
 import { AddToCart } from '@/components/Cart';
 import JsonLd from '@/components/JsonLd';
 import Track from '@/components/Track';
+import ArtworkEnquiry from '@/components/ArtworkEnquiry';
 import { artworkLd, breadcrumbLd } from '@/lib/schema';
 
 type Props = { params: Promise<{ lang: string; handle: string }> };
@@ -71,6 +72,7 @@ export default async function ProductPage({ params }: Props) {
           <h1>{a.title}</h1>
           <p className="price">{a.status === 'sold' ? <>{t.common.sold} <span className="muted" style={{ fontSize: 14 }}>· {t.common.was} {formatPrice(a.price)}</span></> : formatPrice(a.price)}</p>
           <AddToCart sold={a.status === 'sold'} item={{ handle: a.handle, title: a.title, price: a.price, image: a.images[0]?.src || '', size: a.size }} />
+          <ArtworkEnquiry title={a.title} available={a.status !== 'sold'} />
           {a.status === 'sold' && (
             <p style={{ marginTop: 14 }}>
               {p.soldText} <Link href={u('/pages/custom-oil-and-portrait-paintings-for-sale')}>{p.commission}</Link>.

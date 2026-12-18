@@ -12,7 +12,7 @@ To cancel, email [contact@romanvangelder.com](mailto:contact@romanvangelder.com)
 
 - Return the painting in the condition you received it in, in its original packaging where possible, so it arrives safely.
 - Send it to: Roman van Gelder Fine Art, Rubensdreef 26, 3262 TL Oud-Beijerland, the Netherlands.
-- Return shipping costs are paid by you. I recommend an insured, tracked shipment: you are responsible for the painting until it reaches me.
+- Returning from the Netherlands is free: I send you a prepaid, insured return label or pick the painting up myself. From other countries, return shipping costs are paid by you; I recommend an insured, tracked shipment, as you are responsible for the painting until it reaches me.
 - You may unpack and look at the painting as you would in a shop. If it is damaged by handling beyond that, I may deduct the loss in value from your refund.
 
 ### Your refund

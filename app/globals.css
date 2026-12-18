@@ -363,3 +363,11 @@ p { margin: 0 0 1em; }
   ::view-transition-old(root), ::view-transition-new(root), .drawer, .drawer-bg, .nav.open, .nav.open > li, .card-img { animation: none; }
   .card .media img, .cover img { transition: none; }
 }
+
+/* Productpagina: vraag stellen, reserveren, bezoek aan huis */
+.enquiry { margin-top: 12px; display: grid; gap: 12px; }
+.enquiry-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.enquiry-actions .btn-outline { flex: 1 1 180px; }
+.enquiry-home { margin: 0; font-size: 14px; color: var(--soft-text); }
+.enquiry-home .linkish { font-size: 14px; }
+.enquiry-form { padding: 16px; border: 1px solid var(--line); border-radius: 6px; }

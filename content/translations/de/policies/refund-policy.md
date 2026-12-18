@@ -12,7 +12,7 @@ Um zu widerrufen, schreiben Sie innerhalb dieser 14 Tage an [contact@romanvangel
 
 - Senden Sie das Gemälde in dem Zustand zurück, in dem Sie es erhalten haben, möglichst in der Originalverpackung, damit es sicher ankommt.
 - Adresse: Roman van Gelder Fine Art, Rubensdreef 26, 3262 TL Oud-Beijerland, Niederlande.
-- Die Kosten der Rücksendung tragen Sie. Ich empfehle einen versicherten Versand mit Sendungsverfolgung: Bis das Gemälde bei mir ankommt, tragen Sie die Verantwortung dafür.
+- Die Rücksendung aus den Niederlanden ist kostenlos: Ich schicke Ihnen ein bezahltes, versichertes Rücksendeetikett oder hole das Gemälde selbst ab. Aus anderen Ländern tragen Sie die Kosten der Rücksendung; ich empfehle dann einen versicherten Versand mit Sendungsverfolgung, denn bis das Gemälde bei mir ankommt, tragen Sie die Verantwortung dafür.
 - Sie dürfen das Gemälde auspacken und ansehen, wie Sie es in einem Geschäft tun würden. Wird es darüber hinaus durch die Handhabung beschädigt, kann ich den Wertverlust von der Erstattung abziehen.
 
 ### Ihre Erstattung

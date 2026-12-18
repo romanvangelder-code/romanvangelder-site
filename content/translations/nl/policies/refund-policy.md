@@ -12,7 +12,7 @@ Wil je de koop ontbinden? Mail dan binnen die 14 dagen naar [contact@romanvangel
 
 - Stuur het schilderij terug in de staat waarin je het ontving, zo mogelijk in de originele verpakking, zodat het veilig aankomt.
 - Stuur het naar: Roman van Gelder Fine Art, Rubensdreef 26, 3262 TL Oud-Beijerland.
-- De retourkosten zijn voor jouw rekening. Ik raad een verzekerde zending met track-and-trace aan: je bent verantwoordelijk voor het schilderij tot het bij mij is.
+- Retourneren vanuit Nederland is gratis: ik stuur je een betaald, verzekerd retourlabel of haal het schilderij zelf op. Vanuit andere landen zijn de retourkosten voor jouw rekening; ik raad dan een verzekerde zending met track-and-trace aan, want je bent verantwoordelijk voor het schilderij tot het bij mij is.
 - Je mag het schilderij uitpakken en bekijken zoals je dat in een winkel zou doen. Is het door verdere behandeling beschadigd, dan kan ik de waardevermindering inhouden op je terugbetaling.
 
 ### Je terugbetaling

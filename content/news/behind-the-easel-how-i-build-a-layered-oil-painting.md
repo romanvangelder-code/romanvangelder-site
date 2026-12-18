@@ -1,6 +1,6 @@
 ---
 title: "Behind the Easel: How I Build a Layered Oil Painting"
-date: "2026-12-18T05:00:00Z"
+date: "2025-10-09T12:00:00Z"
 image: "/images/artworks/inner-chaos/1.jpg"
 imageAlt: "Inner Chaos, large layered oil painting of a blush-pink flower by Roman van Gelder"
 tags: ["Art", "Oil Painting", "Technique", "Floral"]

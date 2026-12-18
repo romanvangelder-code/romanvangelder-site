@@ -1,6 +1,6 @@
 ---
 title: "Learning from the Old Masters: My Takes on Munch, Van Gogh and Matisse"
-date: "2026-12-18T06:00:00Z"
+date: "2025-04-11T12:00:00Z"
 image: "/images/artworks/the-scream-for-attention/1.jpg"
 imageAlt: "The Scream for Attention, oil painting inspired by Edvard Munch's The Scream, by Roman van Gelder"
 tags: ["Art", "Munch", "Van Gogh", "Matisse", "Painting"]

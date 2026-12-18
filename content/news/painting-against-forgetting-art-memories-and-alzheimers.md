@@ -1,6 +1,6 @@
 ---
 title: "Painting Against Forgetting: Art, Memories and Alzheimer's"
-date: "2026-12-18T09:00:00Z"
+date: "2022-12-13T12:00:00Z"
 image: "/images/artworks/the-path-we-used-to-walk/1.jpg"
 imageAlt: "The path we used to walk, oil painting of a mountain path near Mittersill in Austria by Roman van Gelder"
 tags: ["Art", "Alzheimer", "Memories", "Painting"]

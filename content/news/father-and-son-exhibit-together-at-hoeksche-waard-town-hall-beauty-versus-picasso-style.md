@@ -2,9 +2,9 @@
 title: "Father and Son Exhibit Together at Hoeksche Waard Town Hall: Beauty Versus Picasso-Style"
 date: "2026-05-19T17:53:03Z"
 image: "/images/news/father-and-son-exhibit-together-at-hoeksche-waard-town-hall-beauty-versus-picasso-style.jpg"
-imageAlt: "Father and Son Exhibit Together at Hoeksche Waard Town Hall: Beauty Versus Picasso-Style"
+imageAlt: "Paintings by Roman van Gelder on display in the hall of the Hoeksche Waard Town Hall in Oud-Beijerland"
 tags: ["Art", "Exhibition"]
-summary: ""
+summary: "Roman van Gelder and his 12-year-old son Pepijn exhibit together at the Hoeksche Waard Town Hall in Oud-Beijerland, from 18 May to 4 August 2026."
 ---
 
 **OUD-BEIJERLAND – From May 18 to August 4, 2026, the Hoeksche Waard Town Hall in Oud-Beijerland will be transformed into a temporary art gallery. This unique duo-exhibition marks a special milestone, as artist Roman van Gelder and his 12-year-old son, Pepijn, showcase their artwork alongside each other.**
@@ -40,3 +40,7 @@ De duo-expositie biedt kunstliefhebbers en designbewuste verzamelaars een unieke
 **Adresgegevens:**  
 W. van Vlietstraat 6  
 3262 GM Oud-Beijerland
+
+---
+
+*Read more:* [Painting against forgetting: art, memories and Alzheimer's](/blogs/news/painting-against-forgetting-art-memories-and-alzheimers)

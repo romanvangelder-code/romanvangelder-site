@@ -2,9 +2,9 @@
 title: "The EuropArtFair is a wrap!"
 date: "2025-09-14T21:06:00Z"
 image: "/images/news/the-europartfair-is-a-wrap.jpg"
-imageAlt: "The EuropArtFair is a wrap!"
+imageAlt: "Roman van Gelder standing at his stand with flower and abstract paintings at EuropArtFair, MECC Maastricht"
 tags: ["Art", "Exhibition", "Fair"]
-summary: ""
+summary: "Looking back on the EuropArtFair 2025 in the MECC Maastricht: around 2,000 visitors, a collector who drove 3.5 hours, and lessons for the next art fair."
 ---
 
 What a great exhibition the EuropArtFair at the MECC Maastricht was!
@@ -29,3 +29,5 @@ Thank you all for sending me your love, luck and your support. It means a lot to
 P.S. on 15 and 16 November I will be at the Nationale Kunstdagen in Gorinchem and - if you want - I can send you free tickets
 
 [Read more about the National Art Days](/blogs/news/national-art-days-discover-roman-van-gelder-s-latest-collection)
+
+*Read more:* how it all began, at my [first art fair in Knokke](/blogs/news/my-first-art-fair-i-took-a-gamble-and-the-reward-is-priceless). Or browse the [paintings that are still available](/collections/all).

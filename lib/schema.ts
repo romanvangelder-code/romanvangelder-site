@@ -1,4 +1,4 @@
-import { site } from './site';
+import { site, shippingTable, handlingDays } from './site';
 import type { Artwork, Collection } from './content';
 import { href, type Lang } from './i18n';
 
@@ -93,18 +93,14 @@ export function artworkLd(a: Artwork, lang: Lang = 'en') {
         availability: a.status === 'available' ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
         itemCondition: 'https://schema.org/NewCondition',
         seller: { '@id': orgId },
-        shippingDetails: [
-          { country: 'NL', rate: 5.45 },
-          { country: 'BE', rate: 18 },
-          { country: 'DE', rate: 18 },
-        ].map((s) => ({
+        shippingDetails: shippingTable.map((s) => ({
           '@type': 'OfferShippingDetails',
-          shippingRate: { '@type': 'MonetaryAmount', value: s.rate, currency: 'EUR' },
+          shippingRate: { '@type': 'MonetaryAmount', value: s.price, currency: 'EUR' },
           shippingDestination: { '@type': 'DefinedRegion', addressCountry: s.country },
           deliveryTime: {
             '@type': 'ShippingDeliveryTime',
-            handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' },
-            transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 7, unitCode: 'DAY' },
+            handlingTime: { '@type': 'QuantitativeValue', minValue: handlingDays[0], maxValue: handlingDays[1], unitCode: 'DAY' },
+            transitTime: { '@type': 'QuantitativeValue', minValue: s.transitDays[0], maxValue: s.transitDays[1], unitCode: 'DAY' },
           },
         })),
         hasMerchantReturnPolicy: {

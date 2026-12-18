@@ -161,3 +161,12 @@ export function getFaq(lang: Lang = 'en'): Faq {
 }
 
 export const excerpt = (s: string, n = 155) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)) + '…');
+
+// Bannerfoto bovenaan een pagina (content/heroes.json). Sleutel: 'collections/<handle>', 'pages/<handle>' of 'news'.
+export type Hero = { src: string; alt: string };
+type HeroEntry = { src: string; alt: Partial<Record<Lang, string>> };
+export function getHero(key: string, lang: Lang = 'en'): Hero {
+  const all: Record<string, HeroEntry> = JSON.parse(fs.readFileSync(path.join(root, 'heroes.json'), 'utf8'));
+  const h = all[key] || all.default;
+  return { src: h.src, alt: h.alt[lang] || h.alt.en || '' };
+}

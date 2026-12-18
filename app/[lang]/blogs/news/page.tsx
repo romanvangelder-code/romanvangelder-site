@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { getNews } from '@/lib/content';
+import { getNews, getHero } from '@/lib/content';
 import PageHero from '@/components/PageHero';
 import { notFound } from 'next/navigation';
 import { dict, href, alternates, fmtDate, newsLangs, type Lang } from '@/lib/i18n';
@@ -31,7 +31,7 @@ export default async function News({ params }: Props) {
   const news = getNews(lang);
   return (
     <>
-      <PageHero title={dict(lang).common.newsTitle} />
+      <PageHero title={dict(lang).common.newsTitle} hero={getHero('news', lang)} />
       <div className="wrap section">
         <div className="grid grid-3">
           {news.map((n) => (

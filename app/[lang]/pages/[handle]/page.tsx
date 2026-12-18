@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { getPages, getPage, getCollections, artworksIn, getFaq, excerpt, getArtworks } from '@/lib/content';
+import { getPages, getPage, getCollections, artworksIn, getFaq, excerpt, getArtworks, getHero } from '@/lib/content';
 import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 import JsonLd from '@/components/JsonLd';
@@ -56,7 +56,7 @@ export default async function Page({ params }: Props) {
     return (
       <>
         <JsonLd data={crumbs} />
-        <PageHero title={d.common.shopByCollection} subtitle={t.collectionsSubtitle} />
+        <PageHero title={d.common.shopByCollection} subtitle={t.collectionsSubtitle} hero={getHero('pages/collections', lang)} />
         <CollectionsSlider lang={lang} />
         <Reviews lang={lang} />
       </>
@@ -68,7 +68,7 @@ export default async function Page({ params }: Props) {
     return (
       <>
         <JsonLd data={[faqLd(faq), crumbs]} />
-        <PageHero title={t.faqTitle} subtitle={t.faqSubtitle} />
+        <PageHero title={t.faqTitle} subtitle={t.faqSubtitle} hero={getHero('pages/faq', lang)} />
         <div className="narrow section faq">
           {faq.map((f) => (
             <details key={f.q} open>
@@ -88,7 +88,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <JsonLd data={[crumbs, ...(handle === 'about-me-details' ? [{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: personLd() }] : []), ...(commissionFaq.length ? [faqLd(commissionFaq)] : [])]} />
-      <PageHero title={p.title} subtitle={p.data.subtitle} />
+      <PageHero title={p.title} subtitle={p.data.subtitle} hero={getHero(`pages/${handle}`, lang)} />
       <div className="narrow section">
         <div className="prose" dangerouslySetInnerHTML={{ __html: p.html }} />
         {handle === 'contact' && (

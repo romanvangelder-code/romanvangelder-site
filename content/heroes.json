@@ -1,0 +1,138 @@
+{
+  "_uitleg": "Bannerfoto's bovenaan de pagina's. Sleutel = pagina ('collections/<naam>', 'pages/<naam>' of 'news'). 'src' = foto in public/images/heroes/ (liefst ±2000×625 px, onderwerp in het midden). 'alt' = korte beschrijving per taal; ontbreekt een taal, dan wordt de Engelse gebruikt. Pagina's zonder eigen regel krijgen 'default'.",
+  "default": {
+    "src": "/images/site/page-hero.jpg",
+    "alt": {
+      "en": "Detail of the oil painting The Shoe That Fits by Roman van Gelder: flowers, a sneaker and butterflies on a dark background",
+      "nl": "Detail van het olieverfschilderij The Shoe That Fits van Roman van Gelder: bloemen, een sneaker en vlinders op een donkere achtergrond",
+      "de": "Ausschnitt aus dem Ölgemälde The Shoe That Fits von Roman van Gelder: Blumen, ein Sneaker und Schmetterlinge auf dunklem Hintergrund",
+      "fr": "Détail de la peinture à l'huile The Shoe That Fits de Roman van Gelder : fleurs, basket et papillons sur fond sombre"
+    }
+  },
+  "collections/all": {
+    "src": "/images/heroes/collections.jpg",
+    "alt": {
+      "en": "Details of six paintings by Roman van Gelder: a dahlia, a seascape, a robin, an abstract, a portrait and tangerines",
+      "nl": "Details van zes schilderijen van Roman van Gelder: een dahlia, een zeegezicht, een roodborstje, een abstract werk, een portret en mandarijnen",
+      "de": "Ausschnitte aus sechs Gemälden von Roman van Gelder: eine Dahlie, eine Meereslandschaft, ein Rotkehlchen, ein abstraktes Werk, ein Porträt und Mandarinen",
+      "fr": "Détails de six tableaux de Roman van Gelder : un dahlia, une marine, un rouge-gorge, une œuvre abstraite, un portrait et des mandarines"
+    }
+  },
+  "pages/collections": {
+    "src": "/images/heroes/collections.jpg",
+    "alt": {
+      "en": "Details of six paintings by Roman van Gelder: a dahlia, a seascape, a robin, an abstract, a portrait and tangerines",
+      "nl": "Details van zes schilderijen van Roman van Gelder: een dahlia, een zeegezicht, een roodborstje, een abstract werk, een portret en mandarijnen",
+      "de": "Ausschnitte aus sechs Gemälden von Roman van Gelder: eine Dahlie, eine Meereslandschaft, ein Rotkehlchen, ein abstraktes Werk, ein Porträt und Mandarinen",
+      "fr": "Détails de six tableaux de Roman van Gelder : un dahlia, une marine, un rouge-gorge, une œuvre abstraite, un portrait et des mandarines"
+    }
+  },
+  "collections/botanical-floral-paintings": {
+    "src": "/images/heroes/collection-botanical-floral-paintings.jpg",
+    "alt": {
+      "en": "Close-up of the petals in the dahlia oil painting Amazing Grace by Roman van Gelder",
+      "nl": "Close-up van de bloembladen in het dahlia-olieverfschilderij Amazing Grace van Roman van Gelder",
+      "de": "Nahaufnahme der Blütenblätter im Dahlien-Ölgemälde Amazing Grace von Roman van Gelder",
+      "fr": "Gros plan sur les pétales du dahlia peint à l'huile Amazing Grace de Roman van Gelder"
+    }
+  },
+  "collections/landscape-seascape-paintings": {
+    "src": "/images/heroes/collection-landscape-seascape-paintings.jpg",
+    "alt": {
+      "en": "Sunbeams breaking through clouds over the water in the oil painting Rays of Light by Roman van Gelder",
+      "nl": "Zonnestralen door de wolken boven het water in het olieverfschilderij Rays of Light van Roman van Gelder",
+      "de": "Sonnenstrahlen brechen über dem Wasser durch die Wolken im Ölgemälde Rays of Light von Roman van Gelder",
+      "fr": "Rayons de soleil perçant les nuages au-dessus de l'eau dans la peinture à l'huile Rays of Light de Roman van Gelder"
+    }
+  },
+  "collections/animal-pet-portrait-paintings": {
+    "src": "/images/heroes/collection-animal-pet-portrait-paintings.jpg",
+    "alt": {
+      "en": "Detail of a robin on a branch from the oil painting Winter's Warmth by Roman van Gelder",
+      "nl": "Detail van een roodborstje op een tak uit het olieverfschilderij Winter's Warmth van Roman van Gelder",
+      "de": "Ausschnitt eines Rotkehlchens auf einem Ast aus dem Ölgemälde Winter's Warmth von Roman van Gelder",
+      "fr": "Détail d'un rouge-gorge sur une branche, extrait de la peinture à l'huile Winter's Warmth de Roman van Gelder"
+    }
+  },
+  "collections/abstract-intuitive-paintings": {
+    "src": "/images/heroes/collection-abstract-intuitive-paintings.jpg",
+    "alt": {
+      "en": "Black and white brushstrokes in the abstract painting Beneath the Ice I by Roman van Gelder",
+      "nl": "Zwart-witte penseelstreken in het abstracte schilderij Beneath the Ice I van Roman van Gelder",
+      "de": "Schwarz-weiße Pinselstriche im abstrakten Gemälde Beneath the Ice I von Roman van Gelder",
+      "fr": "Coups de pinceau noirs et blancs dans le tableau abstrait Beneath the Ice I de Roman van Gelder"
+    }
+  },
+  "collections/portrait-paintings": {
+    "src": "/images/heroes/collection-portrait-paintings.jpg",
+    "alt": {
+      "en": "Detail of the eyes in the oil portrait Mom by Roman van Gelder",
+      "nl": "Detail van de ogen in het olieverfportret Mom van Roman van Gelder",
+      "de": "Ausschnitt der Augen im Ölporträt Mom von Roman van Gelder",
+      "fr": "Détail des yeux du portrait à l'huile Mom de Roman van Gelder"
+    }
+  },
+  "collections/still-life-paintings": {
+    "src": "/images/heroes/collection-still-life-paintings.jpg",
+    "alt": {
+      "en": "Tangerines and leaves from the still life oil painting Tangerine Dream by Roman van Gelder",
+      "nl": "Mandarijnen en bladeren uit het stillevenschilderij Tangerine Dream van Roman van Gelder",
+      "de": "Mandarinen und Blätter aus dem Stillleben-Ölgemälde Tangerine Dream von Roman van Gelder",
+      "fr": "Mandarines et feuilles de la nature morte à l'huile Tangerine Dream de Roman van Gelder"
+    }
+  },
+  "pages/about-me-details": {
+    "src": "/images/heroes/page-about-me-details.jpg",
+    "alt": {
+      "en": "Roman van Gelder standing in front of his paintings at an exhibition in Knokke",
+      "nl": "Roman van Gelder voor zijn schilderijen op een expositie in Knokke",
+      "de": "Roman van Gelder vor seinen Gemälden bei einer Ausstellung in Knokke",
+      "fr": "Roman van Gelder devant ses tableaux lors d'une exposition à Knokke"
+    }
+  },
+  "pages/about-me": {
+    "src": "/images/heroes/page-about-me.jpg",
+    "alt": {
+      "en": "Misty forest path from the oil painting Winter's Retreat by Roman van Gelder",
+      "nl": "Mistig bospad uit het olieverfschilderij Winter's Retreat van Roman van Gelder",
+      "de": "Nebliger Waldweg aus dem Ölgemälde Winter's Retreat von Roman van Gelder",
+      "fr": "Chemin forestier brumeux de la peinture à l'huile Winter's Retreat de Roman van Gelder"
+    }
+  },
+  "pages/custom-pet-portraits-from-photos": {
+    "src": "/images/heroes/page-custom-pet-portraits-from-photos.jpg",
+    "alt": {
+      "en": "Detail of the dog portrait Little Jaeger, painted from a photo by Roman van Gelder",
+      "nl": "Detail van het hondenportret Little Jaeger, door Roman van Gelder geschilderd naar een foto",
+      "de": "Ausschnitt des Hundeporträts Little Jaeger, von Roman van Gelder nach einem Foto gemalt",
+      "fr": "Détail du portrait de chien Little Jaeger, peint d'après photo par Roman van Gelder"
+    }
+  },
+  "pages/contact": {
+    "src": "/images/heroes/page-contact.jpg",
+    "alt": {
+      "en": "Sunflower from the oil painting September Sun by Roman van Gelder",
+      "nl": "Zonnebloem uit het olieverfschilderij September Sun van Roman van Gelder",
+      "de": "Sonnenblume aus dem Ölgemälde September Sun von Roman van Gelder",
+      "fr": "Tournesol de la peinture à l'huile September Sun de Roman van Gelder"
+    }
+  },
+  "pages/faq": {
+    "src": "/images/heroes/page-faq.jpg",
+    "alt": {
+      "en": "Sunlit trees from the landscape oil painting Maidstone by Roman van Gelder",
+      "nl": "Zonovergoten bomen uit het landschapsschilderij Maidstone van Roman van Gelder",
+      "de": "Sonnenbeschienene Bäume aus dem Landschafts-Ölgemälde Maidstone von Roman van Gelder",
+      "fr": "Arbres ensoleillés du paysage à l'huile Maidstone de Roman van Gelder"
+    }
+  },
+  "news": {
+    "src": "/images/heroes/news.jpg",
+    "alt": {
+      "en": "Roman van Gelder at his stand at EuropArtFair in Maastricht",
+      "nl": "Roman van Gelder in zijn stand op de EuropArtFair in Maastricht",
+      "de": "Roman van Gelder an seinem Stand auf der EuropArtFair in Maastricht",
+      "fr": "Roman van Gelder sur son stand à l'EuropArtFair de Maastricht"
+    }
+  }
+}

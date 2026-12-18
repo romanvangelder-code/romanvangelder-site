@@ -41,6 +41,7 @@ Controleren of alles klopt kan met `npm run check` (of vraag Claude dat te doen)
 | Artist Bio, Artist Statement, Contact, Commissions, Pet portraits | `content/pages/*.md` |
 | Veelgestelde vragen (FAQ) | `content/faq.json` |
 | Collecties (titels en teksten) | `content/collections.json` |
+| Bannerfoto's bovenaan pagina's en collecties | `content/heroes.json` (foto's in `public/images/heroes/`) |
 | Nieuwsberichten | `content/news/*.md` (Nederlands: `content/translations/nl/news/*.md`) |
 | Voorwaarden, privacy, retour, verzending | `content/policies/*.md` |
 | Menu, verzendkosten, e-mailadres, social media | `lib/site.ts` |

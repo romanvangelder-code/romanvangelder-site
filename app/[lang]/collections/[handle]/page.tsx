@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getArtworks, getCollection, getCollections, artworksIn, getPage, excerpt } from '@/lib/content';
+import { getArtworks, getCollection, getCollections, artworksIn, getPage, excerpt, getHero } from '@/lib/content';
+import PageHero from '@/components/PageHero';
 import CollectionGrid from '@/components/CollectionGrid';
 import CollectionsSlider from '@/components/CollectionsSlider';
 import Reviews from '@/components/Reviews';
@@ -62,12 +63,12 @@ export default async function CollectionPage({ params }: Props) {
   return (
     <>
       <JsonLd data={[collectionLd(d.c, d.items, d.c.seoDescription || undefined, lang), breadcrumbLd([{ name: t.menu.home, url: href(lang, '/') }, { name: d.c.title, url: href(lang, `/collections/${handle}`) }])]} />
-      <section className="page-band">
-        <div className="wrap">
-          <h1>{d.c.title}</h1>
-          {intro && <div dangerouslySetInnerHTML={{ __html: marked.parse(intro) as string }} />}
-        </div>
-      </section>
+      <PageHero title={d.c.title} hero={getHero(`collections/${handle}`, lang)} />
+      {intro && (
+        <section className="page-band page-band-intro">
+          <div className="wrap" dangerouslySetInnerHTML={{ __html: marked.parse(intro) as string }} />
+        </section>
+      )}
       <div className="wrap">
         <CollectionGrid items={items} />
       </div>

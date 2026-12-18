@@ -39,6 +39,16 @@ export const shipping = {
 export const euCountries = ['AT','BE','BG','HR','CY','CZ','DE','DK','EE','FI','FR','GR','HU','IE','IT','LV','LT','LU','MT','PL','PT','RO','SK','SI','ES','SE'];
 export const intCountries = ['AE','AU','CA','CH','GB','HK','IL','JP','KR','MY','NO','NZ','SG','US'];
 
+// Alle landen waar we naartoe verzenden, met de prijs en de verzendtijd in dagen (pas aan als dat per regio verschilt).
+// Gebruikt door de Google Merchant Center-feed en de gestructureerde data op de productpagina's.
+export const shippingTable: { country: string; price: number; transitDays: [number, number] }[] = [
+  { country: 'NL', price: shipping.NL.price, transitDays: [1, 7] },
+  ...euCountries.map((country) => ({ country, price: shipping.EU.price, transitDays: [1, 7] as [number, number] })),
+  ...intCountries.map((country) => ({ country, price: shipping.INT.price, transitDays: [1, 7] as [number, number] })),
+];
+// Tijd om een schilderij in te pakken en te versturen (werkdagen).
+export const handlingDays: [number, number] = [1, 5];
+
 export function shippingFor(country: string, pickup: boolean): number {
   if (pickup) return shipping.pickup.price;
   if (country === 'NL') return shipping.NL.price;

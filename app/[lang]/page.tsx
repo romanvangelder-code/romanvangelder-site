@@ -7,7 +7,7 @@ import Reviews from '@/components/Reviews';
 import NewsSlider from '@/components/NewsSlider';
 import CollectionsSlider from '@/components/CollectionsSlider';
 import type { Metadata } from 'next';
-import { dict, href, alternates, type Lang } from '@/lib/i18n';
+import { dict, href, alternates, newsLangs, type Lang } from '@/lib/i18n';
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -89,7 +89,7 @@ export default async function Home({ params }: Props) {
       </section>
 
       <Reviews lang={lang} />
-      {lang === 'en' && <NewsSlider />}
+      {newsLangs.includes(lang) && <NewsSlider lang={lang} />}
     </>
   );
 }

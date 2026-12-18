@@ -17,7 +17,7 @@ export default function LangBanner() {
   }, [lang]);
   if (!suggest) return null;
   const t = dict(suggest).langBanner;
-  const target = englishOnly(path) && suggest !== 'en' ? href(suggest, '/') : href(suggest, path);
+  const target = englishOnly(path, suggest) && suggest !== 'en' ? href(suggest, '/') : href(suggest, path);
   const dismiss = () => { sessionStorage.setItem('rvg-lang-banner', '1'); setSuggest(null); };
   return (
     <div className="lang-banner" lang={suggest} role="region" aria-label={t.text}>

@@ -12,7 +12,7 @@ import CollectionsSlider from '@/components/CollectionsSlider';
 import ArtworkSlider from '@/components/ArtworkSlider';
 import NewsSlider from '@/components/NewsSlider';
 import { site } from '@/lib/site';
-import { dict, href, alternates, type Lang } from '@/lib/i18n';
+import { dict, href, alternates, type Lang, newsLangs } from '@/lib/i18n';
 
 type Props = { params: Promise<{ lang: string; handle: string }> };
 // Deze pagina's zijn samengevoegd met de collectiepagina's (zie next.config.ts redirects)
@@ -110,7 +110,7 @@ export default async function Page({ params }: Props) {
       {(handle === 'about-me' || handle === 'about-me-details') && (
         <>
           <ArtworkSlider title={d.common.availablePaintings} items={getArtworks(lang).filter((a) => a.status === 'available').slice(0, 12)} link={{ href: u('/collections/all'), label: d.common.viewAll }} />
-          {lang === 'en' && <NewsSlider />}
+          {newsLangs.includes(lang) && <NewsSlider lang={lang} />}
         </>
       )}
       {handle === 'contact' && <Reviews lang={lang} />}

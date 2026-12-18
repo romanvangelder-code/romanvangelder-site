@@ -149,8 +149,10 @@ export const getPage = (h: string, lang: Lang = 'en') => getPages(lang).find((p)
 // In andere talen alleen de vertaalde voorwaarden; de rest blijft Engels (zie englishOnly in lib/i18n).
 export const getPolicies = (lang: Lang = 'en') => docs('policies', lang, true);
 export const getPolicy = (h: string, lang: Lang = 'en') => getPolicies(lang).find((p) => p.handle === h);
-export const getNews = () => docs('news').sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)));
-export const getArticle = (h: string) => getNews().find((p) => p.handle === h);
+// Nieuws: in andere talen alleen de vertaalde artikelen (content/translations/<taal>/news/).
+export const getNews = (lang: Lang = 'en') =>
+  docs('news', lang, true).sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)));
+export const getArticle = (h: string, lang: Lang = 'en') => getNews(lang).find((p) => p.handle === h);
 
 export type Faq = { q: string; a: string }[];
 export function getFaq(lang: Lang = 'en'): Faq {

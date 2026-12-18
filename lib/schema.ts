@@ -153,12 +153,13 @@ export function faqLd(faq: { q: string; a: string }[]) {
   };
 }
 
-export function articleLd(a: { title: string; handle: string; date: string; image?: string; summary?: string }) {
+export function articleLd(a: { title: string; handle: string; date: string; image?: string; summary?: string; lang?: string }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: a.title,
-    url: `${site.url}/blogs/news/${a.handle}`,
+    url: `${site.url}${a.lang && a.lang !== 'en' ? `/${a.lang}` : ''}/blogs/news/${a.handle}`,
+    inLanguage: a.lang || 'en',
     datePublished: a.date,
     image: a.image ? abs(a.image) : undefined,
     description: a.summary || undefined,

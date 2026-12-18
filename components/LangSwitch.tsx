@@ -16,7 +16,7 @@ export default function LangSwitch() {
     document.addEventListener('click', close);
     return () => document.removeEventListener('click', close);
   }, [open]);
-  const target = (l: (typeof locales)[number]) => (englishOnly(path) && l !== 'en' ? href(l, '/') : href(l, path));
+  const target = (l: (typeof locales)[number]) => (englishOnly(path, l) && l !== 'en' ? href(l, '/') : href(l, path));
   const remember = (l: string) => { document.cookie = `rvg-lang=${l}; path=/; max-age=31536000; samesite=lax`; };
   return (
     <div className="lang-switch" ref={ref}>

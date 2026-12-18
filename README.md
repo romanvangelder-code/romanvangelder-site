@@ -41,7 +41,7 @@ Controleren of alles klopt kan met `npm run check` (of vraag Claude dat te doen)
 | Artist Bio, Artist Statement, Contact, Commissions, Pet portraits | `content/pages/*.md` |
 | Veelgestelde vragen (FAQ) | `content/faq.json` |
 | Collecties (titels en teksten) | `content/collections.json` |
-| Nieuwsberichten | `content/news/*.md` |
+| Nieuwsberichten | `content/news/*.md` (Nederlands: `content/translations/nl/news/*.md`) |
 | Voorwaarden, privacy, retour, verzending | `content/policies/*.md` |
 | Menu, verzendkosten, e-mailadres, social media | `lib/site.ts` |
 | Teksten op de homepage | `app/page.tsx` |
@@ -53,7 +53,8 @@ De site staat in vier talen: Engels op `www.romanvangelder.com/...` (zoals altij
 - Vertalingen van schilderijen, pagina's, collecties en FAQ staan in `content/translations/<nl|de|fr>/`, met dezelfde bestandsnamen als het Engelse origineel.
 - Knoppen, menu's en vaste teksten staan in `lib/i18n/nl.ts`, `de.ts` en `fr.ts`.
 - **Nieuw schilderij?** Prijs, maat, status en foto's komen altijd uit het Engelse bestand. Vraag Claude daarna om de vertalingen toe te voegen. Zolang een vertaling ontbreekt, toont de site in die taal de Engelse tekst en verwijst Google naar de Engelse pagina. `npm run check` laat zien welke vertalingen nog ontbreken.
-- Nieuwsberichten en de algemene voorwaarden en privacyverklaring zijn alleen in het Engels.
+- Nieuwsberichten staan in het Engels en Nederlands. De Nederlandse versie van een bericht staat in `content/translations/nl/news/`, met dezelfde bestandsnaam als het Engelse origineel (alleen `title`, `summary` en `imageAlt` bovenaan; datum en foto komen uit het Engelse bestand). Zonder vertaling verschijnt een bericht alleen in het Engels. Links in een Nederlands bericht beginnen met `/nl/`, bijvoorbeeld `/nl/products/inner-chaos`.
+- De algemene voorwaarden en privacyverklaring zijn alleen in het Engels.
 
 ## Hoe de webshop werkt
 

@@ -4,7 +4,7 @@ date: "2026-12-18T15:00:00Z"
 image: "/images/news/introducing-artplaats-1.jpg"
 imageAlt: "Homepage of Artplaats.com, the Dutch platform for artists, exhibition spaces and art lovers, founded by Roman van Gelder"
 tags: ["Art", "Artplaats", "Exhibition", "Artists"]
-summary: "Roman van Gelder founded Artplaats.com, a Dutch platform where artists find exhibition space, venues find artists and art lovers discover new work and exhibitions."
+summary: "Roman van Gelder founded Artplaats.com: a Dutch platform where artists find exhibition space, venues find artists and art lovers discover new work."
 ---
 
 I have some exciting news to share. Besides painting, I have been working on something new: **[Artplaats.com](https://artplaats.com/)**, a Dutch platform for artists, image makers and art lovers. Its motto says it all: *a place where art connects*.

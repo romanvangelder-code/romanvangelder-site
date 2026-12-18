@@ -1,6 +1,6 @@
 ---
 title: "Maak kennis met Artplaats: een plek waar kunst verbindt"
-summary: "Roman van Gelder richtte Artplaats.com op: een platform waar kunstenaars expositieruimte vinden, locaties kunstenaars vinden en kunstliefhebbers nieuwe kunst ontdekken."
+summary: "Roman van Gelder richtte Artplaats.com op: hier vinden kunstenaars expositieruimte, locaties kunstenaars en kunstliefhebbers nieuwe kunst."
 imageAlt: "Homepage van Artplaats.com, het platform voor kunstenaars, expositieruimtes en kunstliefhebbers, opgericht door Roman van Gelder"
 ---
 

@@ -5,6 +5,7 @@ import { mollie, type OrderMeta } from '@/lib/mollie';
 import ClearCart from './ClearCart';
 import Track from '@/components/Track';
 import { getArtwork } from '@/lib/content';
+import { isGift } from '@/lib/giftcard';
 import { dict, href, type Lang } from '@/lib/i18n';
 
 type Props = { params: Promise<{ lang: string }> };
@@ -30,7 +31,15 @@ export default async function Order({ params }: Props) {
   const pending = status === 'open' || status === 'pending';
   return (
     <div className="narrow section center">
-      {paid ? (
+      {paid && isGift(meta) ? (
+        <>
+          <Track event="purchase" once={meta.ref} items={[{ item_id: 'gift-card', item_name: 'Gift card', price: meta.amount, quantity: 1 }]} extra={{ transaction_id: meta.ref, shipping: meta.delivery === 'post' ? 5.45 : 0 }} />
+          <h1>{dict(lang).gift.orderThanks}</h1>
+          <p>{meta.delivery === 'post' ? dict(lang).gift.orderPost : dict(lang).gift.orderDigital}</p>
+          <p>{dict(lang).gift.orderCode}: <strong>{meta.code}</strong></p>
+          <Link className="btn" href={href(lang, '/')}>{t.back}</Link>
+        </>
+      ) : paid ? (
         <>
           <ClearCart />
           {meta && (
@@ -55,7 +64,7 @@ export default async function Order({ params }: Props) {
         <>
           <h1>{t.failedTitle}</h1>
           <p>{t.failedText}</p>
-          <Link className="btn" href={href(lang, '/checkout')}>{t.retry}</Link>
+          <Link className="btn" href={href(lang, isGift(meta) ? '/gift-card' : '/checkout')}>{t.retry}</Link>
         </>
       )}
     </div>

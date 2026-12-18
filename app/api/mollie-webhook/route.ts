@@ -5,6 +5,8 @@ import { markSold } from '@/lib/github';
 import { sendMail, ownerEmail } from '@/lib/mail';
 import { formatPrice, site } from '@/lib/site';
 import { formatPriceIn, type Lang } from '@/lib/i18n';
+import { baseUrl } from '@/lib/mollie';
+import { giftCardPdf, isGift, type GiftMeta } from '@/lib/giftcard';
 
 // Bevestigingsmail voor de koper, in de taal waarin besteld is.
 type Mail = (meta: OrderMeta, amount: string, list: string, shipping: string, delivery: string) => { subject: string; text: string };
@@ -36,6 +38,11 @@ export async function POST(req: Request) {
   const payment = await client.payments.get(id);
   const meta = payment.metadata as OrderMeta;
   if (payment.status !== 'paid' || !meta || meta.notified) return new NextResponse('ok');
+  if (isGift(meta)) {
+    await giftPaid(meta as unknown as GiftMeta, payment.id, payment.amount.value, baseUrl(req));
+    await client.payments.update(payment.id, { metadata: { ...meta, notified: true } } as any).catch((e) => console.error('metadata update failed', e));
+    return new NextResponse('ok');
+  }
 
   await markSold(meta.items, meta.ref);
   const works = meta.items.map((h) => getArtwork(h));
@@ -52,4 +59,42 @@ export async function POST(req: Request) {
   await sendMail({ to: meta.email, replyTo: ownerEmail(), subject: m.subject, text: m.text + `\n\nRoman van Gelder\n${site.url}` });
   await client.payments.update(payment.id, { metadata: { ...meta, notified: true } } as any).catch((e) => console.error('metadata update failed', e));
   return new NextResponse('ok');
+}
+
+// Cadeaubon betaald: PDF maken, naar de koper mailen (digitaal) en Roman een melding met de PDF sturen.
+type GiftMail = (m: GiftMeta, date: string) => { subject: string; text: string };
+const giftMail: Record<Lang, GiftMail> = {
+  en: (m, d) => ({
+    subject: `Your gift card ${m.code} – ${site.name}`,
+    text: `Dear ${m.name},\n\nThank you for buying a gift card worth €${m.amount}!\n\n${m.delivery === 'post' ? `I will print it on beautiful paper and post it within two working days to:\n${m.address}\n${m.postalCode} ${m.city}` : 'You will find the gift card attached as a PDF. You can forward it or print it on A5.'}\n\nCode: ${m.code}\nValid until: ${d}\n\nThe recipient can redeem it for a commissioned painting or a work from the collection. To use it, they simply mention the code when ordering or requesting a commission.\n\nWarm regards,`,
+  }),
+  nl: (m, d) => ({
+    subject: `Je cadeaubon ${m.code} – ${site.name}`,
+    text: `Beste ${m.name},\n\nDank je wel voor het kopen van een cadeaubon ter waarde van € ${m.amount}!\n\n${m.delivery === 'post' ? `Ik print hem op mooi papier en stuur hem binnen twee werkdagen naar:\n${m.address}\n${m.postalCode} ${m.city}` : 'De cadeaubon zit als PDF in de bijlage. Je kunt hem doorsturen of op A5 printen.'}\n\nCode: ${m.code}\nGeldig tot: ${d}\n\nDe ontvanger kan hem besteden aan een schilderij in opdracht of een werk uit de collectie. Noem de code bij een bestelling of opdrachtaanvraag.\n\nHartelijke groet,`,
+  }),
+  de: (m, d) => ({
+    subject: `Ihr Gutschein ${m.code} – ${site.name}`,
+    text: `Liebe/r ${m.name},\n\nvielen Dank für den Kauf eines Gutscheins im Wert von ${m.amount} €!\n\n${m.delivery === 'post' ? `Ich drucke ihn auf schönem Papier und schicke ihn innerhalb von zwei Werktagen an:\n${m.address}\n${m.postalCode} ${m.city}` : 'Den Gutschein finden Sie als PDF im Anhang. Sie können ihn weiterleiten oder auf A5 drucken.'}\n\nCode: ${m.code}\nGültig bis: ${d}\n\nEinlösbar für ein Auftragsgemälde oder ein Werk aus der Kollektion. Bitte den Code bei der Bestellung oder Auftragsanfrage angeben.\n\nHerzliche Grüße`,
+  }),
+  fr: (m, d) => ({
+    subject: `Votre carte cadeau ${m.code} – ${site.name}`,
+    text: `Bonjour ${m.name},\n\nMerci d’avoir acheté une carte cadeau d’une valeur de ${m.amount} € !\n\n${m.delivery === 'post' ? `Je l’imprime sur un beau papier et l’envoie sous deux jours ouvrés à :\n${m.address}\n${m.postalCode} ${m.city}` : 'Vous trouverez la carte cadeau en PDF en pièce jointe. Vous pouvez la transférer ou l’imprimer en A5.'}\n\nCode : ${m.code}\nValable jusqu’au : ${d}\n\nÀ utiliser pour un tableau sur commande ou une œuvre de la collection, en mentionnant le code lors de la commande.\n\nBien cordialement,`,
+  }),
+};
+
+async function giftPaid(m: GiftMeta, paymentId: string, paid: string, base: string) {
+  let pdf: Uint8Array | null = null;
+  try { pdf = await giftCardPdf(m, base); } catch (e) { console.error('gift card pdf failed', e); }
+  const file = pdf ? [{ filename: `cadeaubon-${m.code}.pdf`, content: pdf }] : undefined;
+  const lang = (m.lang || 'en') as Lang;
+  const date = new Date(m.validUntil).toLocaleDateString({ en: 'en-GB', nl: 'nl-NL', de: 'de-DE', fr: 'fr-FR' }[lang], { day: 'numeric', month: 'long', year: 'numeric' });
+  await sendMail({
+    to: ownerEmail(),
+    replyTo: m.email,
+    subject: `Cadeaubon verkocht: € ${m.amount} (${m.code})${m.delivery === 'post' ? ' – per post versturen' : ''}`,
+    text: `Er is een cadeaubon verkocht!\n\nCode: ${m.code}\nWaarde: € ${m.amount}\nGeldig tot: ${m.validUntil}\nBetaald: € ${paid} (Mollie ${paymentId}, bestelling ${m.ref})\n\nVoor: ${m.to || '-'}\nVan: ${m.from || '-'}\nBoodschap: ${m.message || '-'}\n\nKoper: ${m.name}\nE-mail: ${m.email}\nTaal: ${lang}\n\n${m.delivery === 'post' ? `PER POST VERSTUREN (PDF in de bijlage, op A5 printen):\n${m.address}\n${m.postalCode} ${m.city}` : 'Digitaal: de koper krijgt de PDF per e-mail.'}${pdf ? '' : '\n\nLet op: de PDF kon niet worden gemaakt. Stuur de koper zelf de code.'}\n\nBewaar deze mail: zo kun je de code controleren als hij wordt ingewisseld.`,
+    attachments: file,
+  });
+  const mail = (giftMail[lang] || giftMail.en)(m, date);
+  await sendMail({ to: m.email, replyTo: ownerEmail(), subject: mail.subject, text: mail.text + `\n\nRoman van Gelder\n${site.url}`, attachments: m.delivery === 'digital' ? file : undefined });
 }

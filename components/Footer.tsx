@@ -40,6 +40,7 @@ export default function Footer({ lang }: { lang: Lang }) {
               <li><Link href={u('/pages/collections')}>{f.collections}</Link></li>
               <li><Link href={u('/pages/custom-oil-and-portrait-paintings-for-sale')}>{f.commissions}</Link></li>
               <li><Link href={u('/pages/custom-pet-portraits-from-photos')}>{f.pets}</Link></li>
+              <li><Link href={u('/gift-card')}>{f.gift}</Link></li>
               <li><Link href={u('/search')}>{f.search}</Link></li>
             </ul>
           </div>

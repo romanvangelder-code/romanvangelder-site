@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     ...getPages().filter((p) => !merged.includes(p.handle)).flatMap((p) => multi(`/pages/${p.handle}`, locales, { priority: 0.6 })),
     ...multi('/pages/faq', locales, { priority: 0.6 }),
+    ...multi('/gift-card', locales, { priority: 0.7 }),
     ...multi('/blogs/news', newsLangs, { priority: 0.5 }),
     ...getNews().flatMap((n) =>
       multi(`/blogs/news/${n.handle}`, newsLangs.filter((l) => getArticle(n.handle, l)), { lastModified: new Date(n.data.date), priority: 0.4 }),

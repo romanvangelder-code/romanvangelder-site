@@ -103,6 +103,11 @@ export default async function Page({ params }: Props) {
             <ContactForm kind="commission" />
           </div>
         )}
+        {isCommission && (
+          <p className="center" style={{ marginTop: 24 }}>
+            <Link className="btn btn-outline" href={u('/gift-card')}>{d.gift.title}</Link>
+          </p>
+        )}
       </div>
       {isCommission && <Reviews lang={lang} title={d.common.reviewsCollectors} />}
       {handle === 'custom-pet-portraits-from-photos' && <ArtworkSlider title={t.petPortraits} items={artworksIn('animal-pet-portrait-paintings', lang)} link={{ href: u('/collections/animal-pet-portrait-paintings'), label: d.common.viewCollection }} />}

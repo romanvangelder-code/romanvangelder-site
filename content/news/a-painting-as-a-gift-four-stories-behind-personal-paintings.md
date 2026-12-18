@@ -1,6 +1,6 @@
 ---
 title: "A Painting as a Gift: Four Stories Behind Personal Paintings"
-date: "2026-12-18T08:00:00Z"
+date: "2025-12-22T12:00:00Z"
 image: "/images/artworks/sunflower-fields-forever/1.jpg"
 imageAlt: "Sunflower Fields Forever, oil painting of a sunflower field made as a birthday gift by Roman van Gelder"
 tags: ["Art", "Gift", "Painting", "Commission"]

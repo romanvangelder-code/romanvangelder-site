@@ -1,6 +1,6 @@
 ---
 title: "Painting Pets: The Stories Behind My Pet Portraits"
-date: "2026-12-18T07:00:00Z"
+date: "2025-04-09T12:00:00Z"
 image: "/images/artworks/little-jaeger/1.jpg"
 imageAlt: "Little Jaeger, memorial dog portrait painted in acrylic on paper by Roman van Gelder"
 tags: ["Art", "Pet", "Portrait", "Commission"]

@@ -1,7 +1,8 @@
 'use client';
 import { createContext, useContext, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { formatPrice } from '@/lib/site';
+import { formatPriceIn } from '@/lib/i18n';
+import { useLang } from './Lang';
 
 export type CartItem = { handle: string; title: string; price: number; image: string; size: string };
 type Ctx = { items: CartItem[]; add: (i: CartItem) => void; remove: (h: string) => void; clear: () => void; open: boolean; setOpen: (o: boolean) => void };
@@ -39,24 +40,26 @@ export const useCart = () => {
 
 function CartDrawer() {
   const { items, remove, setOpen } = useCart();
+  const { lang, t, href } = useLang();
+  const formatPrice = (n: number) => formatPriceIn(lang, n);
   const subtotal = items.reduce((s, i) => s + i.price, 0);
   return (
     <>
       <div className="drawer-bg" onClick={() => setOpen(false)} />
-      <aside className="drawer" role="dialog" aria-label="Shopping cart">
+      <aside className="drawer" role="dialog" aria-label={t.cart.label}>
         <div className="section-head" style={{ marginBottom: 8 }}>
-          <h2 style={{ fontSize: '1.6rem', margin: 0 }}>Your cart</h2>
-          <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Close cart">✕</button>
+          <h2 style={{ fontSize: '1.6rem', margin: 0 }}>{t.cart.title}</h2>
+          <button className="icon-btn" onClick={() => setOpen(false)} aria-label={t.cart.close}>✕</button>
         </div>
         <div className="drawer-items">
-          {items.length === 0 && <p className="muted">Your cart is empty.</p>}
+          {items.length === 0 && <p className="muted">{t.cart.empty}</p>}
           {items.map((i) => (
             <div className="line" key={i.handle}>
               <img src={i.image} alt="" />
               <div>
-                <Link href={`/products/${i.handle}`} onClick={() => setOpen(false)}>{i.title}</Link>
+                <Link href={href(`/products/${i.handle}`)} onClick={() => setOpen(false)}>{i.title}</Link>
                 <div className="muted" style={{ fontSize: 13 }}>{i.size}</div>
-                <button className="linkish" onClick={() => remove(i.handle)}>Remove</button>
+                <button className="linkish" onClick={() => remove(i.handle)}>{t.cart.remove}</button>
               </div>
               <div>{formatPrice(i.price)}</div>
             </div>
@@ -64,9 +67,9 @@ function CartDrawer() {
         </div>
         {items.length > 0 && (
           <>
-            <div className="totals"><div className="grand"><span>Subtotal</span><span>{formatPrice(subtotal)}</span></div></div>
-            <p className="muted" style={{ fontSize: 13, marginTop: 0 }}>Shipping is calculated at checkout.</p>
-            <Link className="btn btn-block" href="/checkout" onClick={() => setOpen(false)}>Check out</Link>
+            <div className="totals"><div className="grand"><span>{t.cart.subtotal}</span><span>{formatPrice(subtotal)}</span></div></div>
+            <p className="muted" style={{ fontSize: 13, marginTop: 0 }}>{t.cart.shippingNote}</p>
+            <Link className="btn btn-block" href={href('/checkout')} onClick={() => setOpen(false)}>{t.cart.checkout}</Link>
           </>
         )}
       </aside>
@@ -76,19 +79,21 @@ function CartDrawer() {
 
 export function AddToCart({ item, sold }: { item: CartItem; sold: boolean }) {
   const { add, items } = useCart();
-  if (sold) return <button className="btn btn-block" disabled>Sold</button>;
+  const { t } = useLang();
+  if (sold) return <button className="btn btn-block" disabled>{t.common.sold}</button>;
   const inCart = items.some((i) => i.handle === item.handle);
   return (
     <button className="btn btn-block" onClick={() => add(item)}>
-      {inCart ? 'In your cart: view cart' : 'Add to cart'}
+      {inCart ? t.cart.inCart : t.cart.add}
     </button>
   );
 }
 
 export function CartButton() {
   const { items, setOpen } = useCart();
+  const { t } = useLang();
   return (
-    <button className="icon-btn" onClick={() => setOpen(true)} aria-label={`Cart, ${items.length} items`}>
+    <button className="icon-btn" onClick={() => setOpen(true)} aria-label={t.cart.button(items.length)}>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M6 7h12l-1 13H7L6 7Z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
       {items.length > 0 && <span className="cart-count">{items.length}</span>}
     </button>

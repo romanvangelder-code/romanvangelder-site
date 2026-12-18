@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Carousel from './Carousel';
 import { getNews, excerpt } from '@/lib/content';
 
+// Nieuwsberichten zijn alleen in het Engels; deze slider staat daarom alleen op Engelse pagina's.
 export default function NewsSlider({ title = 'Art News', exclude }: { title?: string; exclude?: string }) {
   const news = getNews().filter((n) => n.handle !== exclude).slice(0, 6);
   const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });

@@ -31,4 +31,5 @@ export type OrderMeta = {
   pickup: boolean;
   shipping: number;
   notified?: boolean;
+  lang?: string; // taal van de website tijdens de bestelling (en, nl, de, fr)
 };

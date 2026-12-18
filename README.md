@@ -46,6 +46,15 @@ Controleren of alles klopt kan met `npm run check` (of vraag Claude dat te doen)
 | Menu, verzendkosten, e-mailadres, social media | `lib/site.ts` |
 | Teksten op de homepage | `app/page.tsx` |
 
+## Talen (Engels, Nederlands, Duits, Frans)
+
+De site staat in vier talen: Engels op `www.romanvangelder.com/...` (zoals altijd), Nederlands op `/nl/...`, Duits op `/de/...` en Frans op `/fr/...`. Google krijgt bij elke pagina door welke taalversies er zijn, zodat bezoekers uit Nederland, Duitsland en Frankrijk de juiste versie in de zoekresultaten zien. Bezoekers met een Nederlandse, Duitse of Franse browser zien bovenaan een melding met een link naar hun taal; rechtsboven staat een taalkiezer.
+
+- Vertalingen van schilderijen, pagina's, collecties en FAQ staan in `content/translations/<nl|de|fr>/`, met dezelfde bestandsnamen als het Engelse origineel.
+- Knoppen, menu's en vaste teksten staan in `lib/i18n/nl.ts`, `de.ts` en `fr.ts`.
+- **Nieuw schilderij?** Prijs, maat, status en foto's komen altijd uit het Engelse bestand. Vraag Claude daarna om de vertalingen toe te voegen. Zolang een vertaling ontbreekt, toont de site in die taal de Engelse tekst en verwijst Google naar de Engelse pagina. `npm run check` laat zien welke vertalingen nog ontbreken.
+- Nieuwsberichten en de algemene voorwaarden en privacyverklaring zijn alleen in het Engels.
+
 ## Hoe de webshop werkt
 
 1. Een bezoeker legt één of meer werken in de winkelwagen en vult bij **Checkout** naam en adres in.

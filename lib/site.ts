@@ -1,3 +1,5 @@
+import { dict, href, type Lang } from './i18n';
+
 // Algemene instellingen van de website. Pas hier gegevens aan die op meerdere plekken terugkomen.
 export const site = {
   name: 'Roman van Gelder Fine Art',
@@ -45,34 +47,41 @@ export function shippingFor(country: string, pickup: boolean): number {
   throw new Error('We do not ship to this country yet');
 }
 
-export const menu = [
-  { title: 'Home', url: '/' },
-  {
-    title: 'About me',
-    url: '/pages/about-me-details',
-    items: [
-      { title: 'Artist Bio', url: '/pages/about-me-details' },
-      { title: 'Artist Statement', url: '/pages/about-me' },
-      { title: 'Painting Commissions', url: '/pages/custom-oil-and-portrait-paintings-for-sale' },
-      { title: 'FAQ', url: '/pages/faq' },
-    ],
-  },
-  { title: 'Art for sale', url: '/collections/all' },
-  {
-    title: 'Collections',
-    url: '/pages/collections',
-    items: [
-      { title: 'Abstract', url: '/collections/abstract-intuitive-paintings' },
-      { title: 'Animal', url: '/collections/animal-pet-portrait-paintings' },
-      { title: 'Floral', url: '/collections/botanical-floral-paintings' },
-      { title: 'Land & Seascape', url: '/collections/landscape-seascape-paintings' },
-      { title: 'Portrait', url: '/collections/portrait-paintings' },
-      { title: 'Still Life', url: '/collections/still-life-paintings' },
-    ],
-  },
-  { title: 'Contact', url: '/pages/contact' },
-  { title: 'Art News', url: '/blogs/news' },
-];
+export type MenuItem = { title: string; url: string; items?: { title: string; url: string }[] };
+
+// Het hoofdmenu, in de gekozen taal. Nieuws bestaat alleen in het Engels en staat daarom alleen in het Engelse menu.
+export function menuFor(lang: Lang): MenuItem[] {
+  const m = dict(lang).menu;
+  const u = (p: string) => href(lang, p);
+  return [
+    { title: m.home, url: u('/') },
+    {
+      title: m.about,
+      url: u('/pages/about-me-details'),
+      items: [
+        { title: m.bio, url: u('/pages/about-me-details') },
+        { title: m.statement, url: u('/pages/about-me') },
+        { title: m.commissions, url: u('/pages/custom-oil-and-portrait-paintings-for-sale') },
+        { title: m.faq, url: u('/pages/faq') },
+      ],
+    },
+    { title: m.forSale, url: u('/collections/all') },
+    {
+      title: m.collections,
+      url: u('/pages/collections'),
+      items: [
+        { title: m.abstract, url: u('/collections/abstract-intuitive-paintings') },
+        { title: m.animal, url: u('/collections/animal-pet-portrait-paintings') },
+        { title: m.floral, url: u('/collections/botanical-floral-paintings') },
+        { title: m.landscape, url: u('/collections/landscape-seascape-paintings') },
+        { title: m.portrait, url: u('/collections/portrait-paintings') },
+        { title: m.stillLife, url: u('/collections/still-life-paintings') },
+      ],
+    },
+    { title: m.contact, url: u('/pages/contact') },
+    ...(lang === 'en' ? [{ title: m.news, url: '/blogs/news' }] : []),
+  ];
+}
 
 export const formatPrice = (n: number) =>
   '€' + n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });

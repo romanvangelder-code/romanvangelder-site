@@ -1,5 +1,6 @@
 import { site } from './site';
 import type { Artwork, Collection } from './content';
+import { href, type Lang } from './i18n';
 
 const abs = (p: string) => (p.startsWith('http') ? p : site.url + p);
 export const artistId = site.url + '/#artist';
@@ -61,8 +62,8 @@ export const websiteLd = () => ({
   },
 });
 
-export function artworkLd(a: Artwork) {
-  const url = `${site.url}/products/${a.handle}`;
+export function artworkLd(a: Artwork, lang: Lang = 'en') {
+  const url = site.url + href(lang, `/products/${a.handle}`);
   const dims = a.size.match(/([\d.,]+)\s*[×x]\s*([\d.,]+)/);
   return [
     {
@@ -71,6 +72,7 @@ export function artworkLd(a: Artwork) {
       '@id': url + '#artwork',
       name: a.title,
       url,
+      inLanguage: lang,
       image: a.images.map((i) => abs(i.src)),
       description: a.seoDescription || a.text.slice(0, 300),
       sku: a.sku || undefined,
@@ -126,18 +128,19 @@ export function breadcrumbLd(items: { name: string; url: string }[]) {
   };
 }
 
-export function collectionLd(c: Pick<Collection, 'title' | 'handle'>, items: Artwork[], description?: string) {
+export function collectionLd(c: Pick<Collection, 'title' | 'handle'>, items: Artwork[], description?: string, lang: Lang = 'en') {
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: c.title,
-    url: `${site.url}/collections/${c.handle}`,
+    url: site.url + href(lang, `/collections/${c.handle}`),
+    inLanguage: lang,
     description,
     about: { '@id': artistId },
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: items.length,
-      itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/products/${a.handle}`, name: a.title })),
+      itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: site.url + href(lang, `/products/${a.handle}`), name: a.title })),
     },
   };
 }

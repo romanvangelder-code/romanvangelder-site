@@ -21,5 +21,19 @@ for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.md'))) {
   for (const c of data.collections || []) if (!collections.includes(c)) err(f, `onbekende collectie: ${c}`);
   if (data.seoDescription && data.seoDescription.length > 165) err(f, 'seoDescription is langer dan 165 tekens');
 }
+// Vertalingen (content/translations/<taal>/artworks). Een ontbrekende vertaling is geen fout:
+// het werk staat dan alleen in het Engels in Google, en op /nl, /de en /fr met Engelse tekst.
+const missing = [];
+for (const lang of ['nl', 'de', 'fr']) {
+  const tdir = path.join('content/translations', lang, 'artworks');
+  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.md'))) {
+    const tf = path.join(tdir, f);
+    if (!fs.existsSync(tf)) { missing.push(`${lang}/${f}`); continue; }
+    const { data } = matter(fs.readFileSync(tf, 'utf8'));
+    if (data.seoDescription && data.seoDescription.length > 175) err(`${lang}/${f}`, 'seoDescription is langer dan 175 tekens');
+  }
+  for (const f of fs.existsSync(tdir) ? fs.readdirSync(tdir) : []) if (!fs.existsSync(path.join(dir, f))) err(`${lang}/${f}`, 'vertaling zonder Engels origineel (bestandsnaam klopt niet)');
+}
+if (missing.length) console.log(`ℹ Nog niet vertaald (vraag Claude om dit te doen): ${missing.join(', ')}`);
 console.log(errors ? `\n${errors} probleem/problemen gevonden.` : '✓ Alle kunstwerken zijn in orde.');
 process.exit(errors ? 1 : 0);

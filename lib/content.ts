@@ -3,8 +3,11 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import { imageSize } from 'image-size';
+import { type Lang, term } from './i18n';
 
 const root = path.join(process.cwd(), 'content');
+// Vertalingen: content/translations/<taal>/... (zelfde bestandsnamen als het Engelse origineel).
+const tr = (lang: Lang, dir: string) => path.join('translations', lang, dir);
 
 export type Artwork = {
   handle: string;
@@ -27,6 +30,7 @@ export type Artwork = {
   images: Img[];
   html: string;
   text: string;
+  translated: boolean;
 };
 
 export type Img = { src: string; alt: string; width: number; height: number };
@@ -69,58 +73,89 @@ function readDir(dir: string) {
     });
 }
 
-let artworksCache: Artwork[] | null = null;
-export function getArtworks(): Artwork[] {
-  if (artworksCache) return artworksCache;
-  artworksCache = readDir('artworks')
-    .map(({ handle, data, content }) => ({
-      handle,
-      title: data.title,
-      price: Number(data.price),
-      status: data.status === 'sold' ? 'sold' : 'available',
-      size: data.size || '',
-      medium: data.medium || '',
-      surface: data.surface || '',
-      frame: data.frame || '',
-      year: String(data.year || ''),
-      type: data.type || 'Painting',
-      sku: data.sku || '',
-      collections: data.collections || [],
-      featured: !!data.featured,
-      tags: data.tags || [],
-      seoTitle: data.seoTitle || '',
-      seoDescription: data.seoDescription || '',
-      added: data.added ? String(data.added) : '',
-      images: (data.images || []).map((i: { src: string; alt: string }) => ({ ...i, ...dims(i.src) })),
-      html: toHtml(content),
-      text: toText(content),
-    }) as Artwork)
+// Alt-tekst van een vertaalde foto: 'alt' in het vertaalbestand is de beschrijving van foto 1; de andere foto's krijgen ', foto 2' enz.
+// (Per foto een eigen tekst kan ook, met een lijst 'alts'.)
+const photoWord: Record<Lang, string> = { en: 'photo', nl: 'foto', de: 'Foto', fr: 'photo' };
+function altFor(td: Record<string, any>, n: number, lang: Lang): string | undefined {
+  if (td.alts?.[n]) return td.alts[n];
+  if (!td.alt) return undefined;
+  return n === 0 ? td.alt : `${td.alt}, ${photoWord[lang]} ${n + 1}`;
+}
+
+const artworksCache: Partial<Record<Lang, Artwork[]>> = {};
+export function getArtworks(lang: Lang = 'en'): Artwork[] {
+  if (artworksCache[lang]) return artworksCache[lang]!;
+  const translated = lang === 'en' ? {} : Object.fromEntries(readDir(tr(lang, 'artworks')).map((t) => [t.handle, t]));
+  const list = readDir('artworks')
+    .map(({ handle, data, content }) => {
+      const t = translated[handle];
+      const td = t?.data || {};
+      const body = t?.content?.trim() ? t.content : content;
+      return {
+        handle,
+        title: data.title,
+        price: Number(data.price),
+        status: data.status === 'sold' ? 'sold' : 'available',
+        size: data.size || '',
+        medium: term(lang, data.medium || ''),
+        surface: term(lang, data.surface || ''),
+        frame: term(lang, data.frame || ''),
+        year: String(data.year || ''),
+        type: term(lang, data.type || 'Painting'),
+        sku: data.sku || '',
+        collections: data.collections || [],
+        featured: !!data.featured,
+        tags: data.tags || [],
+        seoTitle: td.seoTitle || (lang === 'en' ? data.seoTitle || '' : ''),
+        seoDescription: td.seoDescription || (lang === 'en' ? data.seoDescription || '' : ''),
+        added: data.added ? String(data.added) : '',
+        images: (data.images || []).map((i: { src: string; alt: string }, n: number) => ({ ...i, alt: altFor(td, n, lang) || i.alt, ...dims(i.src) })),
+        html: toHtml(body),
+        text: toText(body),
+        translated: lang === 'en' || !!t,
+      } as Artwork;
+    })
     // Nieuwste eerst; beschikbare werken voor verkochte werken
     .sort((a, b) => (a.status === b.status ? (b.added || '').localeCompare(a.added || '') : a.status === 'available' ? -1 : 1));
-  return artworksCache;
+  artworksCache[lang] = list;
+  return list;
 }
 
-export const getArtwork = (handle: string) => getArtworks().find((a) => a.handle === handle);
+export const getArtwork = (handle: string, lang: Lang = 'en') => getArtworks(lang).find((a) => a.handle === handle);
 
-export function getCollections(): Collection[] {
-  return JSON.parse(fs.readFileSync(path.join(root, 'collections.json'), 'utf8'));
+export function getCollections(lang: Lang = 'en'): Collection[] {
+  const list: Collection[] = JSON.parse(fs.readFileSync(path.join(root, 'collections.json'), 'utf8'));
+  if (lang === 'en') return list;
+  const f = path.join(root, tr(lang, 'collections.json'));
+  const t: Record<string, Partial<Collection>> = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+  return list.map((c) => ({ ...c, ...(t[c.handle] || {}) }));
 }
-export const getCollection = (handle: string) => getCollections().find((c) => c.handle === handle);
-export const artworksIn = (handle: string) => getArtworks().filter((a) => a.collections.includes(handle));
+export const getCollection = (handle: string, lang: Lang = 'en') => getCollections(lang).find((c) => c.handle === handle);
+export const artworksIn = (handle: string, lang: Lang = 'en') => getArtworks(lang).filter((a) => a.collections.includes(handle));
 
-function docs(dir: string): Doc[] {
-  return readDir(dir).map(({ handle, data, content }) => ({ handle, title: data.title, data, html: toHtml(content), text: toText(content) }));
+function docs(dir: string, lang: Lang = 'en', onlyTranslated = false): Doc[] {
+  const translated = lang === 'en' ? {} : Object.fromEntries(readDir(tr(lang, dir)).map((t) => [t.handle, t]));
+  return readDir(dir)
+    .filter(({ handle }) => !onlyTranslated || lang === 'en' || translated[handle])
+    .map(({ handle, data, content }) => {
+      const t = translated[handle];
+      const d = t ? { ...data, ...t.data } : data;
+      const body = t ? t.content : content;
+      return { handle, title: d.title, data: d, html: toHtml(body), text: toText(body) };
+    });
 }
-export const getPages = () => docs('pages');
-export const getPage = (h: string) => getPages().find((p) => p.handle === h);
-export const getPolicies = () => docs('policies');
-export const getPolicy = (h: string) => getPolicies().find((p) => p.handle === h);
+export const getPages = (lang: Lang = 'en') => docs('pages', lang);
+export const getPage = (h: string, lang: Lang = 'en') => getPages(lang).find((p) => p.handle === h);
+// In andere talen alleen de vertaalde voorwaarden; de rest blijft Engels (zie englishOnly in lib/i18n).
+export const getPolicies = (lang: Lang = 'en') => docs('policies', lang, true);
+export const getPolicy = (h: string, lang: Lang = 'en') => getPolicies(lang).find((p) => p.handle === h);
 export const getNews = () => docs('news').sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)));
 export const getArticle = (h: string) => getNews().find((p) => p.handle === h);
 
 export type Faq = { q: string; a: string }[];
-export function getFaq(): Faq {
-  return JSON.parse(fs.readFileSync(path.join(root, 'faq.json'), 'utf8'));
+export function getFaq(lang: Lang = 'en'): Faq {
+  const f = path.join(root, lang === 'en' ? 'faq.json' : tr(lang, 'faq.json'));
+  return JSON.parse(fs.readFileSync(fs.existsSync(f) ? f : path.join(root, 'faq.json'), 'utf8'));
 }
 
 export const excerpt = (s: string, n = 155) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)) + '…');

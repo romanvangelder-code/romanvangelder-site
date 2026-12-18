@@ -14,6 +14,7 @@ export async function POST(req: Request) {
   const lines = [
     `Naam: ${name}`,
     `E-mail: ${email}`,
+    b.lang && b.lang !== 'en' ? `Taal van de website: ${({ nl: 'Nederlands', de: 'Duits', fr: 'Frans' } as Record<string, string>)[String(b.lang)] || String(b.lang).slice(0, 5)}` : '',
     isCommission ? `Onderwerp: ${String(b.topic || '-').slice(0, 200)}` : '',
     isCommission ? `Gewenst formaat: ${String(b.size || '-').slice(0, 200)}` : '',
     '',

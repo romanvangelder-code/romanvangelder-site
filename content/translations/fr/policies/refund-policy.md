@@ -12,7 +12,7 @@ Pour vous rétracter, écrivez à [contact@romanvangelder.com](mailto:contact@ro
 
 - Renvoyez le tableau dans l’état où vous l’avez reçu, si possible dans son emballage d’origine, pour qu’il arrive en sécurité.
 - Adresse : Roman van Gelder Fine Art, Rubensdreef 26, 3262 TL Oud-Beijerland, Pays-Bas.
-- Les frais de retour sont à votre charge. Je recommande un envoi assuré avec suivi : vous êtes responsable du tableau jusqu’à ce qu’il me parvienne.
+- Le retour depuis les Pays-Bas est gratuit : je vous envoie une étiquette de retour prépayée et assurée, ou je viens chercher le tableau moi-même. Depuis les autres pays, les frais de retour sont à votre charge ; je recommande alors un envoi assuré avec suivi, car vous êtes responsable du tableau jusqu’à ce qu’il me parvienne.
 - Vous pouvez déballer et regarder le tableau comme vous le feriez en magasin. S’il est endommagé par une manipulation allant au-delà, je peux déduire la perte de valeur de votre remboursement.
 
 ### Votre remboursement

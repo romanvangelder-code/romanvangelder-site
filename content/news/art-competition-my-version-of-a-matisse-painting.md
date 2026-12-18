@@ -2,9 +2,9 @@
 title: "Art Competition: My version of a Matisse painting"
 date: "2024-12-28T21:42:00Z"
 image: "/images/news/art-competition-my-version-of-a-matisse-painting.jpg"
-imageAlt: "Art Competition: My version of a Matisse painting"
+imageAlt: "Henri Matisse drawing next to Jeroen Krabbé, from the TV series Krabbé zoekt Matisse"
 tags: ["Art", "Competition", "Matisse"]
-summary: ""
+summary: "For Jeroen Krabbé's Matisse series, Roman van Gelder painted Matisse's hotel room in Tangier: a painting within a painting, inspired by three Matisse works."
 ---
 
 **I participated in an art competition. 🫣**
@@ -52,3 +52,5 @@ Cheers, Roman
 ### Receive updates about my next competition?
 
 Sign up for my newsletter at the bottom of this page.
+
+*Read more:* I've also made my own versions of works by Munch and Van Gogh. Read about them in [Learning from the old masters](/blogs/news/learning-from-the-old-masters-munch-van-gogh-and-matisse). The painting itself is available as [*My version of a Matisse*](/products/my-version-of-a-matisse).

@@ -35,11 +35,16 @@ export function splitPath(pathname: string): { lang: Lang; path: string } {
   return { lang: m[1] as Lang, path: m[2] || '/' };
 }
 
-// Pagina's die (nog) alleen in het Engels bestaan. Links ernaartoe gaan in elke taal naar de Engelse versie.
-export const englishOnly = (path: string) =>
-  path.startsWith('/blogs/') || path === '/policies/terms-of-service' || path === '/policies/privacy-policy';
+// Talen waarin het nieuws (blog) bestaat. Vertalingen staan in content/translations/<taal>/news/.
+export const newsLangs: readonly Lang[] = ['en', 'nl'];
 
-export const localHref = (lang: Lang, path: string) => (englishOnly(path) ? path : href(lang, path));
+// Pagina's die (nog) niet in elke taal bestaan. Links ernaartoe gaan in die talen naar de Engelse versie.
+export const englishOnly = (path: string, lang?: Lang) =>
+  (path.startsWith('/blogs/') && !(lang && newsLangs.includes(lang))) ||
+  path === '/policies/terms-of-service' ||
+  path === '/policies/privacy-policy';
+
+export const localHref = (lang: Lang, path: string) => (englishOnly(path, lang) ? path : href(lang, path));
 
 // Metadata voor Google: canonieke URL + alle taalversies (hreflang) van een pagina.
 export function alternates(lang: Lang, path: string, langs: readonly Lang[] = locales) {

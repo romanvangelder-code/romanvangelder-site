@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
-import { getArtworks, getArtwork, getCollections, getNews, getPages, getPolicies } from '@/lib/content';
+import { getArtworks, getArtwork, getCollections, getNews, getArticle, getPages, getPolicies } from '@/lib/content';
 import { site } from '@/lib/site';
-import { locales, href, hreflang, type Lang } from '@/lib/i18n';
+import { locales, href, hreflang, newsLangs, type Lang } from '@/lib/i18n';
 
 const merged = ['abstract-intuitive-paintings', 'animal-pet-portrait-paintings', 'botanical-floral-paintings', 'landscapes-seascapes', 'portrait-paintings'];
 
@@ -30,8 +30,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     ...getPages().filter((p) => !merged.includes(p.handle)).flatMap((p) => multi(`/pages/${p.handle}`, locales, { priority: 0.6 })),
     ...multi('/pages/faq', locales, { priority: 0.6 }),
-    { url: u('/blogs/news'), priority: 0.5 },
-    ...getNews().map((n) => ({ url: u(`/blogs/news/${n.handle}`), lastModified: new Date(n.data.date), priority: 0.4 })),
+    ...multi('/blogs/news', newsLangs, { priority: 0.5 }),
+    ...getNews().flatMap((n) =>
+      multi(`/blogs/news/${n.handle}`, newsLangs.filter((l) => getArticle(n.handle, l)), { lastModified: new Date(n.data.date), priority: 0.4 }),
+    ),
     ...getPolicies().flatMap((p) => multi(`/policies/${p.handle}`, locales.filter((l) => getPolicies(l).some((x) => x.handle === p.handle)), { priority: 0.1 })),
   ];
 }

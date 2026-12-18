@@ -1,4 +1,4 @@
-import { dict, href, type Lang } from './i18n';
+import { dict, href, newsLangs, type Lang } from './i18n';
 
 // Algemene instellingen van de website. Pas hier gegevens aan die op meerdere plekken terugkomen.
 export const site = {
@@ -79,7 +79,7 @@ export function menuFor(lang: Lang): MenuItem[] {
       ],
     },
     { title: m.contact, url: u('/pages/contact') },
-    ...(lang === 'en' ? [{ title: m.news, url: '/blogs/news' }] : []),
+    ...(newsLangs.includes(lang) ? [{ title: m.news, url: u('/blogs/news') }] : []),
   ];
 }
 

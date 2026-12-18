@@ -242,7 +242,7 @@ const nl: Dict = {
     bio: 'Biografie',
     statement: 'Mijn verhaal',
     faq: 'Veelgestelde vragen',
-    news: 'Nieuws (Engels)',
+    news: 'Nieuws',
     contact: 'Contact',
     policies: 'Voorwaarden',
     shipping: 'Verzending',

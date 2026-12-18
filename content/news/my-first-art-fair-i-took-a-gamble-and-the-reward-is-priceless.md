@@ -2,9 +2,9 @@
 title: "My first Art Fair: I took a gamble and the reward is priceless"
 date: "2024-09-01T20:49:00Z"
 image: "/images/news/my-first-art-fair-i-took-a-gamble-and-the-reward-is-priceless.jpg"
-imageAlt: "My first Art Fair: I took a gamble and the reward is priceless"
+imageAlt: "Roman van Gelder's stand with colourful paintings at Artist Meeting in the Grand Casino Knokke"
 tags: ["Art", "Exhibition"]
-summary: ""
+summary: "Roman van Gelder's first exhibition at the Grand Casino Knokke: what went well, what he would do differently, and tips for artists at their first art fair."
 ---
 
 **I did it!** **I had my first exhibition last weekend in Knokke-Heist (Belgium) at the Grand Casino, and what a rollercoaster it was… a pivotal moment in my career as an artist.**
@@ -58,3 +58,7 @@ Roman
 ### Receive updates about my next exhibition?
 
 Sign up for my newsletter at the bottom of this page.
+
+---
+
+*Read more:* the walk along the boulevard that weekend inspired my painting [*Before the storm*](/products/before-the-storm). And a year later I put these lessons into practice at the [EuropArtFair in Maastricht](/blogs/news/the-europartfair-is-a-wrap).

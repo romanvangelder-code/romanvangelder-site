@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
 import NewsletterForm from './NewsletterForm';
-import { dict, localHref, type Lang } from '@/lib/i18n';
+import { dict, localHref, newsLangs, type Lang } from '@/lib/i18n';
 
 const icons: Record<string, React.ReactNode> = {
   Facebook: <path d="M14 8h2V5h-2.5C11 5 10 6.6 10 8.6V10H8v3h2v7h3v-7h2.4l.6-3h-3V8.8c0-.5.3-.8 1-.8Z" />,
@@ -49,7 +49,7 @@ export default function Footer({ lang }: { lang: Lang }) {
               <li><Link href={u('/pages/about-me-details')}>{f.bio}</Link></li>
               <li><Link href={u('/pages/about-me')}>{f.statement}</Link></li>
               <li><Link href={u('/pages/faq')}>{f.faq}</Link></li>
-              <li><a href="/blogs/news" hrefLang="en">{f.news}</a></li>
+              <li><a href={u('/blogs/news')} hrefLang={newsLangs.includes(lang) ? lang : 'en'}>{f.news}</a></li>
               <li><Link href={u('/pages/contact')}>{f.contact}</Link></li>
             </ul>
           </div>

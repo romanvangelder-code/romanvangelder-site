@@ -22,8 +22,10 @@ export default function LangBanner() {
   return (
     <div className="lang-banner" lang={suggest} role="region" aria-label={t.text}>
       <div className="wrap">
-        <span>{t.text}</span>
-        <a href={target} onClick={() => { document.cookie = `rvg-lang=${suggest}; path=/; max-age=31536000; samesite=lax`; }}>{t.go}</a>
+        <p className="lang-banner-msg">
+          {t.text}{' '}
+          <a href={target} onClick={() => { document.cookie = `rvg-lang=${suggest}; path=/; max-age=31536000; samesite=lax`; }}>{t.go}</a>
+        </p>
         <button className="icon-btn" aria-label={t.close} onClick={dismiss}>✕</button>
       </div>
     </div>

@@ -81,10 +81,11 @@ p { margin: 0 0 1em; }
 .lang-menu a { display: block; padding: 7px 10px; text-decoration: none; font-size: 14px; border-radius: 6px; }
 .lang-menu a:hover { background: var(--soft); color: var(--accent); }
 .lang-menu a[aria-current] { font-weight: 700; color: var(--accent); }
-.lang-banner { background: var(--accent); color: #fff; font-size: 13px; }
-.lang-banner .wrap { display: flex; align-items: center; gap: 12px; min-height: 40px; flex-wrap: wrap; }
-.lang-banner a { color: #fff; font-weight: 700; }
-.lang-banner .icon-btn { color: #fff; margin-left: auto; padding: 6px; }
+.lang-banner { background: var(--accent); color: #fff; font-size: 13px; line-height: 1.45; }
+.lang-banner .wrap { display: flex; align-items: center; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+.lang-banner-msg { flex: 1; margin: 0; }
+.lang-banner a { color: #fff; font-weight: 700; white-space: nowrap; text-underline-offset: 3px; }
+.lang-banner .icon-btn { flex: none; color: #fff; padding: 8px; line-height: 1; }
 @media (max-width: 1000px) { .lang-btn span { display: none; } }
 @media (max-width: 1000px) {
   .menu-toggle { display: inline-flex; order: -1; margin-left: -8px; }

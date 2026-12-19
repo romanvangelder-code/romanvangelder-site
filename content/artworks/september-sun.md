@@ -8,7 +8,7 @@ surface: "Paper"
 frame: ""
 year: "2026"
 type: "Oil painting"
-sku: null
+sku: "RVG20260920"
 collections: ["botanical-floral-paintings", "still-life-paintings"]
 featured: false
 tags: ["Figurative", "Floral", "Oilpainting", "Painting", "Paper", "Still Life Painting"]

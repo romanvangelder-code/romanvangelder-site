@@ -8,7 +8,7 @@ surface: "Wooden Panel"
 frame: "Including frame (white)"
 year: "2025"
 type: "Acrylic painting"
-sku: "RVG20250701-1"
+sku: "RVG20250701-2"
 collections: ["abstract-intuitive-paintings"]
 featured: false
 tags: ["Abstract", "Acrylic", "Painting", "Wooden panel"]

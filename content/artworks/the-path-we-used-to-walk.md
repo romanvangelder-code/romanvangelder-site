@@ -8,7 +8,7 @@ surface: "Wooden Panel"
 frame: "Included (Color: Blank)"
 year: "2022"
 type: "Oil painting"
-sku: null
+sku: "RVG20221213"
 collections: ["botanical-floral-paintings", "landscape-seascape-paintings"]
 featured: false
 tags: ["Botanical", "Framed", "Landscape", "Oilpainting", "Wooden panel"]

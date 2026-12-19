@@ -1,6 +1,6 @@
 ---
 title: "Summer Abundance"
-price: 125
+price: 187.5
 status: "available"
 size: "30 × 30 × 0,3 cm"
 medium: "Acrylic Paint"

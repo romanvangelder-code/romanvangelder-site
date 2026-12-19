@@ -1,6 +1,6 @@
 ---
 title: "Hubba Bubba Circuit"
-price: 300.0
+price: 153
 status: "available"
 size: "30 × 30 cm"
 medium: "Acrylic Paint"

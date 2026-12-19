@@ -1,6 +1,6 @@
 ---
 title: "Innerbloom"
-price: 900
+price: 297
 status: "available"
 size: "30 × 30 cm"
 medium: "Oil Paint"

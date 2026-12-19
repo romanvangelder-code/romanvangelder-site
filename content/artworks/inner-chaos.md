@@ -1,6 +1,6 @@
 ---
 title: "Inner Chaos"
-price: 3200
+price: 2112
 status: "available"
 size: "80 × 80 cm"
 medium: "Oil Paint"

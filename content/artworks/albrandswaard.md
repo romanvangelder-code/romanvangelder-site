@@ -1,6 +1,6 @@
 ---
 title: "Albrandswaard"
-price: 195
+price: 216
 status: "available"
 size: "24 × 30 cm"
 medium: "Oil Paint"

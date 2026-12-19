@@ -1,6 +1,6 @@
 ---
 title: "Blue Beach House"
-price: 200.0
+price: 216
 status: "available"
 size: "24 × 30 × 0,3 cm"
 medium: "Acrylic Paint"

@@ -1,6 +1,6 @@
 ---
 title: "Sea breeze"
-price: 600
+price: 225
 status: "available"
 size: "30 × 24 × 0,3 cm"
 medium: "Oil"

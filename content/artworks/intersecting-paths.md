@@ -1,6 +1,6 @@
 ---
 title: "Intersecting Paths"
-price: 150
+price: 153
 status: "available"
 size: "30 × 30 cm"
 medium: "Acrylic Paint"

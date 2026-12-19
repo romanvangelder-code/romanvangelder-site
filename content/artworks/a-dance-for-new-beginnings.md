@@ -1,6 +1,6 @@
 ---
 title: "A dance for new beginnings"
-price: 3200.0
+price: 2100
 status: "available"
 size: "70 × 100 cm"
 medium: "Oil paint"

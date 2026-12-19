@@ -1,6 +1,6 @@
 ---
 title: "Midsummer Nights 6 AM"
-price: 300.0
+price: 150
 status: "available"
 size: "30 × 30 cm"
 medium: "Acrylic Paint"

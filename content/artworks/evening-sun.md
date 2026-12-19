@@ -1,6 +1,6 @@
 ---
 title: "Evening Sun"
-price: 300.0
+price: 240
 status: "available"
 size: "30 × 40 cm"
 medium: "Oil Paint"

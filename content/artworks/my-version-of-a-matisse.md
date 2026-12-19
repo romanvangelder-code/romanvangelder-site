@@ -2,7 +2,7 @@
 title: "My version of a Matisse"
 price: 285
 status: "available"
-size: "24 × 30 cm"
+size: "33 × 43 cm"
 medium: "Acrylic Paint"
 surface: "Canvas Panel"
 frame: "Including wooden frame (Black)"

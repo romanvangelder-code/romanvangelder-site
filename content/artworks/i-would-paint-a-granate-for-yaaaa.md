@@ -2,7 +2,7 @@
 title: "I would paint a granate for yaaaa"
 price: 225
 status: "available"
-size: "24 × 30 cm"
+size: "24 × 28 cm"
 medium: "Oil Paint"
 surface: "Canvas Panel"
 frame: "Included (Color: White)"

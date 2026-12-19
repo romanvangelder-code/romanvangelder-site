@@ -51,6 +51,33 @@ Controleren of alles klopt kan met `npm run check` (of vraag Claude dat te doen)
 | Menu, verzendkosten, e-mailadres, social media | `lib/site.ts` |
 | Teksten op de homepage | `app/page.tsx` |
 
+## Beheerscherm: www.romanvangelder.com/keystatic
+
+Hier zie je al je schilderijen in één lijst (titel, prijs, status). Per werk pas je prijs, verkocht/te koop, maat, collecties, teksten en foto's aan. Foto's upload je met **Add**, de volgorde verander je door te slepen (de bovenste is de hoofdfoto). Klik op **Save**: het beheerscherm slaat de wijziging op in GitHub en Vercel zet de site binnen ongeveer een minuut online.
+
+Je logt in met je GitHub-account. Vertalingen (NL, DE, FR) en SEO-teksten voor nieuwe werken kun je daarna aan Claude vragen.
+
+### Eenmalig instellen (GitHub App)
+
+1. Ga naar https://github.com/settings/apps/new en vul in:
+   - **GitHub App name**: `romanvangelder-beheer` (of een andere vrije naam)
+   - **Homepage URL**: `https://www.romanvangelder.com`
+   - **Callback URL**: `https://www.romanvangelder.com/api/keystatic/github/oauth/callback`
+     (klik op *Add Callback URL* en voeg ook `http://localhost:3000/api/keystatic/github/oauth/callback` toe als je lokaal wilt werken)
+   - Vink **Request user authorization (OAuth) during installation** aan
+   - **Webhook**: vink *Active* uit
+   - **Repository permissions** → **Contents**: *Read and write*. **Pull requests**: *Read and write*
+   - **Where can this GitHub App be installed?**: *Only on this account*
+2. Klik op **Create GitHub App**. Noteer de **Client ID** en klik op **Generate a new client secret** (noteer die ook).
+3. Klik links op **Install App** → installeer op je account, kies *Only select repositories* → `romanvangelder-site`.
+4. Zet in Vercel (Project → Settings → Environment Variables) deze vier waarden en kies daarna **Redeploy**:
+   - `KEYSTATIC_GITHUB_CLIENT_ID` = de Client ID
+   - `KEYSTATIC_GITHUB_CLIENT_SECRET` = het client secret
+   - `KEYSTATIC_SECRET` = een lange willekeurige tekst van minstens 40 tekens
+   - `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` = de naam van de app zoals in het adres, bijvoorbeeld `romanvangelder-beheer`
+
+Lokaal (`npm run dev`) werkt het beheerscherm zonder GitHub: wijzigingen komen dan direct in de bestanden.
+
 ## Talen (Engels, Nederlands, Duits, Frans)
 
 De site staat in vier talen: Engels op `www.romanvangelder.com/...` (zoals altijd), Nederlands op `/nl/...`, Duits op `/de/...` en Frans op `/fr/...`. Google krijgt bij elke pagina door welke taalversies er zijn, zodat bezoekers uit Nederland, Duitsland en Frankrijk de juiste versie in de zoekresultaten zien. Bezoekers met een Nederlandse, Duitse of Franse browser zien bovenaan een melding met een link naar hun taal; rechtsboven staat een taalkiezer.

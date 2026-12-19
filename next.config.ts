@@ -9,7 +9,7 @@ const fromShopify = (shopifyRedirects as { source: string; destination: string }
 const config: NextConfig = {
   trailingSlash: false,
   experimental: { globalNotFound: true },
-  images: { qualities: [75, 85], formats: ['image/avif', 'image/webp'], minimumCacheTTL: 2678400 },
+  images: { localPatterns: [{ pathname: '/images/**' }], qualities: [75, 85], formats: ['image/avif', 'image/webp'], minimumCacheTTL: 2678400 },
   // Testadressen op *.vercel.app niet laten indexeren door Google (alleen www.romanvangelder.com).
   async headers() {
     return [{ source: '/:path*', has: [{ type: 'host', value: '(?<h>.*)\\.vercel\\.app' }], headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];
@@ -20,7 +20,7 @@ const config: NextConfig = {
     return {
       beforeFiles: [
         { source: '/', destination: '/en' },
-        { source: '/:path((?!(?:en|nl|de|fr|api|_next|images)(?:/|$))(?!.*\\.[a-z0-9]+$).+)', destination: '/en/:path' },
+        { source: '/:path((?!(?:en|nl|de|fr|api|_next|images|keystatic)(?:/|$))(?!.*\\.[a-z0-9]+$).+)', destination: '/en/:path' },
       ],
       afterFiles: [],
       fallback: [],

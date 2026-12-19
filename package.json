@@ -9,6 +9,8 @@
     "check": "node scripts/check-content.mjs"
   },
   "dependencies": {
+    "@keystatic/core": "^0.6.10",
+    "@keystatic/next": "^5.0.5",
     "@mollie/api-client": "^4.7.0",
     "gray-matter": "^4.0.3",
     "image-size": "^2.4.0",

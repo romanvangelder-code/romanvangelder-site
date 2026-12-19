@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
   const isProd = process.env.VERCEL_ENV ? process.env.VERCEL_ENV === 'production' : true;
   if (!isProd) return { rules: { userAgent: '*', disallow: '/' } };
   return {
-    rules: [{ userAgent: '*', allow: '/', disallow: ['/checkout', '/order', '/api/', '/search'] }],
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/checkout', '/order', '/api/', '/search', '/keystatic'] }],
     sitemap: `${site.url}/sitemap.xml`,
     host: site.url,
   };

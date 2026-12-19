@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
@@ -36,11 +37,15 @@ export type Artwork = {
 export type Img = { src: string; alt: string; width: number; height: number };
 
 // Leest de afmetingen van een foto, zodat schilderijen niet bijgesneden hoeven te worden.
-function dims(src: string): { width: number; height: number } {
+// Geeft ook een korte vingerafdruk van de inhoud terug (?v=...): het beheerscherm hernoemt foto's
+// bij het verslepen, en zo toont een cache nooit een oude foto onder hetzelfde adres.
+function dims(src: string): { width: number; height: number; v?: string } {
   try {
-    const d = imageSize(fs.readFileSync(path.join(process.cwd(), 'public', src)));
+    const buf = fs.readFileSync(path.join(process.cwd(), 'public', src));
+    const d = imageSize(buf);
     const rotated = d.orientation && d.orientation >= 5;
-    return { width: (rotated ? d.height : d.width) || 1600, height: (rotated ? d.width : d.height) || 2000 };
+    const v = createHash('md5').update(buf).digest('hex').slice(0, 8);
+    return { width: (rotated ? d.height : d.width) || 1600, height: (rotated ? d.width : d.height) || 2000, v };
   } catch {
     return { width: 1600, height: 2000 };
   }
@@ -108,8 +113,11 @@ export function getArtworks(lang: Lang = 'en'): Artwork[] {
         tags: data.tags || [],
         seoTitle: td.seoTitle || (lang === 'en' ? data.seoTitle || '' : ''),
         seoDescription: td.seoDescription || (lang === 'en' ? data.seoDescription || '' : ''),
-        added: data.added ? String(data.added) : '',
-        images: (data.images || []).map((i: { src: string; alt: string }, n: number) => ({ ...i, alt: altFor(td, n, lang) || i.alt, ...dims(i.src) })),
+        added: data.added instanceof Date ? data.added.toISOString().slice(0, 19) : data.added ? String(data.added) : '',
+        images: (data.images || []).map((i: { src: string; alt: string }, n: number) => {
+          const { v, ...size } = dims(i.src);
+          return { ...i, src: v ? `${i.src}?v=${v}` : i.src, alt: altFor(td, n, lang) || i.alt, ...size };
+        }),
         html: toHtml(body),
         text: toText(body),
         translated: lang === 'en' || !!t,

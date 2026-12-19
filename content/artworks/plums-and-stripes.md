@@ -1,6 +1,6 @@
 ---
 title: "Plums and Stripes"
-price: 450.0
+price: 700
 status: "available"
 size: "30 × 30 cm"
 medium: "Oil Paint"

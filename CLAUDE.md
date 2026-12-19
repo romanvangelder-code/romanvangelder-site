@@ -21,10 +21,10 @@ Roman vraagt bijvoorbeeld: *"Zet RVG20261206 online"* of *"Zet Goudswaard op de 
 | Substrate | `surface` (Canvas panel → "Canvas Panel", Oil paper → "Paper") |
 | H x W (cm) | `size` als `"H × W cm"` |
 | Date completed | `year`; `added` = vandaag |
-| Webprijs (AF) | `price` |
+| Pricing (kolom Z) | `price` |
 | Gift = Sold / Private | niet online zetten (of `status: "sold"` als Roman dat vraagt) |
 
-De prijs komt uit kolom **AF `Webprijs`** (de kolom `Pricing`/`Price per cm2` is niet de webprijs). Is Webprijs leeg, vraag Roman de prijs en zet hem daarna in de sheet. Kies `collections` en `tags` zelf op basis van het onderwerp en noem ze in je antwoord.
+De prijs komt uit kolom **Z `Pricing`** (niet uit `Price per cm2`). Is Pricing leeg, vraag Roman de prijs. Roman past prijzen aan in de sheet; vraagt hij om de prijzen bij te werken, vergelijk dan kolom Z met `price` van alle beschikbare werken en neem de verschillen over. Kies `collections` en `tags` zelf op basis van het onderwerp en noem ze in je antwoord.
 
 **Stappen**
 1. Haal de rij uit de sheet en de foto's uit 2_Final (HEIC eerst omzetten naar JPG).

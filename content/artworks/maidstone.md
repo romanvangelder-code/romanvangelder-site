@@ -1,6 +1,6 @@
 ---
 title: "Maidstone"
-price: 450.0
+price: 600
 status: "available"
 size: "30 × 30 cm"
 medium: "Oil Paint"

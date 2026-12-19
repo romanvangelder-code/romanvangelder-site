@@ -1,6 +1,6 @@
 ---
 title: "September Sun"
-price: 300.0
+price: 180
 status: "available"
 size: "20 × 30 cm"
 medium: "Oil Paint"

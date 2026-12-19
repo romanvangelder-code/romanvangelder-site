@@ -20,7 +20,7 @@ Verander `status: "available"` in `status: "sold"`, of andersom. Verkochte werke
 
 ### Een nieuw kunstwerk toevoegen
 
-**Snelste manier:** vul het werk in je portfolio-sheet in, zet de foto's in `2_Final` en vraag Claude: *"Zet RVG20261206 online, prijs €450"*. Claude haalt titel, maat en materiaal uit de sheet, verkleint de foto's (`scripts/add-artwork.mjs`), schrijft de SEO-teksten en vertalingen en opent een pull request. Het stappenplan dat Claude volgt staat in `CLAUDE.md`.
+**Snelste manier:** vul het werk in je portfolio-sheet in, zet de foto's in `2_Final` en vraag Claude: *"Zet RVG20261206 online"*. Claude haalt titel, maat en materiaal uit de sheet, verkleint de foto's (`scripts/add-artwork.mjs`), schrijft de SEO-teksten en vertalingen en opent een pull request. Het stappenplan dat Claude volgt staat in `CLAUDE.md`.
 
 Zelf doen kan ook:
 

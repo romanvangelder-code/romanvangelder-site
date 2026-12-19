@@ -1,6 +1,6 @@
 ---
 title: "My version of a Matisse"
-price: 300.0
+price: 800
 status: "available"
 size: "24 × 30 cm"
 medium: "Acrylic Paint"

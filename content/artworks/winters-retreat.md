@@ -1,6 +1,6 @@
 ---
 title: "Winter's Retreat"
-price: 450.0
+price: 360
 status: "available"
 size: "30 × 40 cm"
 medium: "Oil Paint"

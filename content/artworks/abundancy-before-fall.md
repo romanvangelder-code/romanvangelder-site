@@ -1,6 +1,6 @@
 ---
 title: "Abundancy Before Fall"
-price: 3800.0
+price: 7400
 status: "available"
 size: "120 × 60 × 4 cm"
 medium: "Oil Paint"

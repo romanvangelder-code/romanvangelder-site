@@ -1,6 +1,6 @@
 ---
 title: "I would paint a granate for yaaaa"
-price: 450.0
+price: 600
 status: "available"
 size: "24 × 30 cm"
 medium: "Oil Paint"

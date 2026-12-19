@@ -1,6 +1,6 @@
 ---
 title: "All At Sea"
-price: 3200.0
+price: 4500
 status: "available"
 size: "75 × 105 × 5,5 cm"
 medium: "Oil Paint"

@@ -20,6 +20,10 @@ Verander `status: "available"` in `status: "sold"`, of andersom. Verkochte werke
 
 ### Een nieuw kunstwerk toevoegen
 
+**Snelste manier:** vul het werk in je portfolio-sheet in, zet de foto's in `2_Final` en vraag Claude: *"Zet RVG20261206 online, prijs €450"*. Claude haalt titel, maat en materiaal uit de sheet, verkleint de foto's (`scripts/add-artwork.mjs`), schrijft de SEO-teksten en vertalingen en opent een pull request. Het stappenplan dat Claude volgt staat in `CLAUDE.md`.
+
+Zelf doen kan ook:
+
 1. Kies een korte naam met kleine letters en streepjes, bijvoorbeeld `morning-tulips`. Dit wordt het webadres: `www.romanvangelder.com/products/morning-tulips`. Verander deze naam later niet meer.
 2. Zet de foto's in een nieuwe map `public/images/artworks/morning-tulips/` als `1.jpg`, `2.jpg`, enzovoort. Foto 1 is de hoofdfoto. Ideaal: JPG, ongeveer 2000 pixels breed.
 3. Kopieer `content/_template/nieuw-kunstwerk.md` naar `content/artworks/morning-tulips.md` en vul alles in:

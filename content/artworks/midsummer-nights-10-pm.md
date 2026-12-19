@@ -1,6 +1,6 @@
 ---
 title: "Midsummer Nights 10 PM"
-price: 153
+price: 150
 status: "available"
 size: "30 × 30 cm"
 medium: "Acrylic Paint"

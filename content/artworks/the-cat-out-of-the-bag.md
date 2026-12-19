@@ -1,6 +1,6 @@
 ---
 title: "The cat out of the bag"
-price: 216
+price: 215
 status: "available"
 size: "24 × 30 cm"
 medium: "Oil Paint"

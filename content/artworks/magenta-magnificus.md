@@ -1,6 +1,6 @@
 ---
 title: "Magenta Magnificus"
-price: 1584
+price: 1550
 status: "available"
 size: "60 × 80 × 3,5 cm"
 medium: "Oil Paint"

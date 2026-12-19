@@ -1,6 +1,6 @@
 ---
 title: "The Scream for Attention"
-price: 477
+price: 475
 status: "available"
 size: "45 × 53 cm"
 medium: "Mixed Media"

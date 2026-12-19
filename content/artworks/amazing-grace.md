@@ -1,6 +1,6 @@
 ---
 title: "Amazing grace"
-price: 2079
+price: 2050
 status: "available"
 size: "73 × 93 × 3,5 cm"
 medium: "Oil Paint"
